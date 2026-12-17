@@ -320,6 +320,21 @@ const projectsData: DetailedProject[] = [
     featured: true,
     images: [
       {
+        src: '/images/projects/ansible-studio/arch-map.png',
+        alt: 'Ansible Studio architecture map showing four playbooks connected to plays, target groups, roles and six hosts',
+        caption: 'The architecture map — playbooks, plays, target groups, roles and hosts in four connected tiers, coloured by host status'
+      },
+      {
+        src: '/images/projects/ansible-studio/arch-map-targeting.png',
+        alt: 'Kubernetes playbook selected in the inspector with Host Targeting showing the k8s_cluster group and its hosts',
+        caption: 'Selecting a playbook shows exactly what it targets: the k8s_cluster group, its tags, roles and four member hosts'
+      },
+      {
+        src: '/images/projects/ansible-studio/arch-map-exclusions.png',
+        alt: 'Harden playbook selected showing an exclusion pattern that targets all hosts except monitor-01',
+        caption: 'Exclusion patterns are visualised too — Harden runs on every host except monitor-01'
+      },
+      {
         src: '/images/projects/ansible-studio/workbench.png',
         alt: 'Ansible Studio editor showing the Kubespray playbook, the project tree and the live host inventory',
         caption: 'The editor with a five-playbook project open — inventory groups and all six target hosts stay pinned in the sidebar'
