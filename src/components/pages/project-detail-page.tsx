@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, useInView } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Github, ExternalLink, Star, GitFork, GitCommit, Calendar, Users, User, Zap, Target, Lightbulb, CheckCircle } from 'lucide-react'
+import { ArrowLeft, Github, ExternalLink, Star, GitFork, GitCommit, Calendar, Users, User, Zap, Target, Lightbulb, CheckCircle, Compass } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -343,6 +343,29 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               </CardContent>
             </Card>
           </motion.div>
+
+          {/* Known gaps: shown only for projects that are still in progress */}
+          {project.knownGaps && project.knownGaps.length > 0 && (
+            <Card className="mb-16 bg-[var(--color-secondary-background)] border-[var(--color-border)]">
+              <CardHeader>
+                <CardTitle className="text-[var(--color-text-primary)] flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-[var(--color-warning-energy)]" />
+                  Known gaps / next steps
+                </CardTitle>
+                <CardDescription>Planned work, not yet implemented.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {project.knownGaps.map((gap, index) => (
+                    <li key={index} className="text-sm text-[var(--color-text-secondary)] flex items-start gap-3">
+                      <span className="w-2 h-2 border border-[var(--color-warning-energy)] rounded-full mt-2 flex-shrink-0"></span>
+                      {gap}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Project Images Gallery - Lazy Loaded */}
           {project.images.length > 1 && (

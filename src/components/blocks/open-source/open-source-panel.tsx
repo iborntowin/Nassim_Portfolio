@@ -42,6 +42,7 @@ const repos = [
 ]
 
 const privateWork = [
+  { projectId: '12', label: 'Victory School — client project: k3s deployment, CI/CD and monitoring for a school platform' },
   { projectId: '9', label: 'HuaweiHelper — internal RAN monitoring platform (Huawei Technologies)' },
   { projectId: '11', label: 'Ansible Studio — desktop IDE for Ansible infrastructure' },
   { projectId: '10', label: 'Hackership — internship platform for Felcloud' },

@@ -16,6 +16,23 @@ interface ExperienceItem {
 
 const experience: ExperienceItem[] = [
   {
+    id: 8,
+    period: 'Dec 2026 – present',
+    title: 'Cloud & DevOps Engineer',
+    organization: 'Victory School — Client Project',
+    location: 'Client project',
+    kind: 'work',
+    summary:
+      'Containerised and deployed a school platform on a single-node k3s cluster, with automated releases, monitoring, backups and load and chaos testing. Deployed and in testing and validation.',
+    highlights: [
+      'GitHub Actions to GHCR to SSH deploy by image digest, with rolling updates and an HPA from 2 to 8 pods',
+      'Prometheus, Alertmanager and Grafana: 17 alert rules and a 41-panel dashboard',
+      'Chaos test recovered from forced pod deletion; a 25,000-user Locust run overloaded the platform and exposed its saturation limit',
+      'Known gaps documented: central logs, tracing, alert delivery, off-site backup'
+    ],
+    stack: ['k3s', 'Kustomize', 'Traefik', 'GitHub Actions', 'Prometheus', 'Grafana', 'restic']
+  },
+  {
     id: 1,
     period: 'Jun 2026 – Aug 2026',
     title: 'Cloud & Telecom Infrastructure Intern',

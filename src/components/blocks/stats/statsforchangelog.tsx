@@ -11,6 +11,32 @@ import { isProjectPublic } from "@/lib/visibility";
 export function StatsForChangelog() {
   const stats = [
     {
+      title: "2026 · Victory School",
+      projectId: '12',
+      content: (
+        <div className="flex flex-col">
+          <h2 className="mt-6 text-xl font-bold text-[var(--color-text-primary)] md:text-3xl">
+            Victory School — a school platform on k3s
+          </h2>
+          <p className="mb-6 mt-4 text-[var(--color-text-secondary)] leading-relaxed">
+            Client project, deployed and in testing. Containerised a PHP/MySQL school platform and
+            deployed it on a single-node k3s cluster with GitHub Actions releases by image digest,
+            Prometheus and Grafana monitoring (17 alert rules, 41 panels) and encrypted backups. A
+            chaos test showed recovery from component failure; a 25,000-user Locust run overloaded
+            it and found the saturation limit, which is written up with the remaining gaps.
+          </p>
+          <Image
+            src="/images/projects/victory-school/architecture-diagram.webp"
+            height={860}
+            width={1600}
+            sizes="(max-width: 1024px) 92vw, 1088px"
+            className="h-auto w-full rounded-xl border border-[var(--color-secondary-background)] md:rounded-2xl"
+            alt="Victory School architecture: Traefik, autoscaled web pods, MySQL, Prometheus and Grafana on one k3s node"
+          />
+        </div>
+      ),
+    },
+    {
       title: "2026 · Huawei",
       projectId: '9',
       content: (
