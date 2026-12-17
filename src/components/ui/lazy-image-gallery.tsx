@@ -18,18 +18,29 @@ export default function LazyImageGallery({ images }: LazyImageGalleryProps) {
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {images.map((image, index) => (
-          <figure key={`${image.src}-${index}`} className="group relative">
-            <div className="relative overflow-hidden rounded-xl border border-[var(--color-secondary-background)] bg-[var(--color-secondary-background)]/60">
+          <figure
+            key={`${image.src}-${index}`}
+            className={`group relative ${image.wide ? 'md:col-span-2' : ''}`}
+          >
+            <a
+              href={image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open full size: ${image.alt}`}
+              className="relative block overflow-hidden rounded-xl border border-[var(--color-secondary-background)] bg-[var(--color-secondary-background)]/60"
+            >
               <Image
                 src={image.src}
                 alt={image.alt}
-                width={1200}
-                height={800}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="h-64 w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                width={1600}
+                height={image.wide ? 1000 : 800}
+                sizes={image.wide ? '(max-width: 1024px) 100vw, 1152px' : '(max-width: 768px) 100vw, 50vw'}
+                className={`w-full transition-transform duration-500 group-hover:scale-[1.02] ${
+                  image.wide ? 'h-auto' : 'h-64 object-contain'
+                }`}
                 loading="lazy"
               />
-            </div>
+            </a>
             {image.caption && (
               <figcaption className="mt-2 text-xs leading-relaxed text-[var(--color-text-secondary)]">
                 {image.caption}

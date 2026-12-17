@@ -15,6 +15,8 @@ export interface ProjectImage {
   src: string
   alt: string
   caption?: string
+  /** Full-width in the gallery at natural height, for screenshots with small text. */
+  wide?: boolean
 }
 
 export interface WorkflowStep {
@@ -55,11 +57,12 @@ const projectsData: DetailedProject[] = [
     id: '12',
     name: 'Victory School — Cloud-Native Platform Development & Deployment',
     description:
-      'Client project: a school platform (PHP/Apache/MySQL) containerised and deployed on a single-node k3s cluster with automated releases, Prometheus/Grafana monitoring, encrypted backups and load and chaos testing. Deployed on a VPS and currently in testing and validation.',
+      'Client project: a school platform (PHP/Apache/MySQL) containerised and deployed on a single-node Kubernetes (k3s) cluster with automated releases, Prometheus/Grafana monitoring, encrypted backups and load and chaos testing. Deployed on a VPS and currently in testing and validation.',
     longDescription:
-      'Victory School is a client project: a school management platform with a public site, online pre-registration, a back office and a family area. The application is a fork of Gibbon (PHP 8.3, Apache, MySQL, Twig) with custom Victory modules; Gibbon core is upstream work, not mine. My layer is the Victory modules, the deployment/ tree, the CI/CD pipeline, the monitoring stack and the tests. I containerised the application, deployed it on a single-node k3s cluster on a Contabo VPS (Ubuntu 24.04) with Kustomize, Traefik and cert-manager, wired GitHub Actions to deploy by image digest, and built Prometheus, Alertmanager and Grafana monitoring around it. I then tested it with Locust, k6 and chaos scripts. The platform is deployed and in testing and validation; the case study below includes a 25,000-user overload test that exposed its saturation limit, and the gaps that remain.',
+      'Victory School is a client project: a school management platform with a public site, online pre-registration, a back office and a family area. The application is a fork of Gibbon (PHP 8.3, Apache, MySQL, Twig) with custom Victory modules; Gibbon core is upstream work, not mine. My layer is the Victory modules, the deployment/ tree, the CI/CD pipeline, the monitoring stack and the tests. I containerised the application, deployed it on a single-node Kubernetes cluster (k3s, a lightweight certified Kubernetes distribution) on a Contabo VPS (Ubuntu 24.04) with Kustomize, Traefik and cert-manager, wired GitHub Actions to deploy by image digest, and built Prometheus, Alertmanager and Grafana monitoring around it. I then tested it with Locust, k6 and chaos scripts. The platform is deployed and in testing and validation; the case study below includes a 25,000-user overload test that exposed its saturation limit, and the gaps that remain.',
     category: 'DevOps',
     techStack: [
+      { name: 'Kubernetes', color: 'text-blue-400 bg-blue-400/10' },
       { name: 'k3s', color: 'text-yellow-400 bg-yellow-400/10' },
       { name: 'Kustomize', color: 'text-blue-400 bg-blue-400/10' },
       { name: 'Traefik', color: 'text-cyan-400 bg-cyan-400/10' },
@@ -88,27 +91,32 @@ const projectsData: DetailedProject[] = [
       {
         src: '/images/projects/victory-school/grafana-overview-top.webp',
         alt: 'Grafana dashboard Victory School overview, production, last 6 hours: website up 100 percent, 5 web pods ready, 27.7 requests per second, 0.00 percent 5xx; the Users online by role panel shows No data',
-        caption: 'Grafana overview, production, last 6 h. Some panels honestly show "No data" (users online by role); most series only start around 10:00, after a redeploy that morning.'
+        caption: 'Grafana overview, production, last 6 h. Some panels honestly show "No data" (users online by role); most series only start around 10:00, after a redeploy that morning.',
+        wide: true
       },
       {
         src: '/images/projects/victory-school/grafana-latency-uptime-tls.webp',
         alt: 'Grafana panels, production, last 6 hours: average response time, Traefik p50/p95/p99 percentiles, website up/down timeline, probe response time and 87.9 days of TLS certificate left',
-        caption: 'Grafana, production, last 6 h: latency percentiles from Traefik, probe response time and TLS expiry. The public hostnames in the probe legends are redacted.'
+        caption: 'Grafana, production, last 6 h: latency percentiles from Traefik, probe response time and TLS expiry. The public hostnames in the probe legends are redacted.',
+        wide: true
       },
       {
         src: '/images/projects/victory-school/locust-a-100-users.webp',
         alt: 'Locust report for run A: 100 users, 9,926 requests, 0 failures, 160 ms 95th percentile',
-        caption: 'Locust run A, 100 simulated users for 4 min 15 s: 9,926 requests, 0 failures, p95 160 ms. Target host redacted.'
+        caption: 'Locust run A, 100 simulated users for 4 min 15 s: 9,926 requests, 0 failures, p95 160 ms. Target host redacted.',
+        wide: true
       },
       {
         src: '/images/projects/victory-school/locust-b-25000-users.webp',
         alt: 'Locust report for run B: ramp to 25,000 simulated users with 186,331 failed requests out of 210,245, 88.6 percent failures',
-        caption: 'Locust run B, ramp to 25,000 simulated users from one machine: 88.6% of requests failed (173,480 × 429 from the Traefik rate limit, 10,337 × 503, 2,514 × 502). This is an overload finding, not a pass. Target host redacted.'
+        caption: 'Locust run B, ramp to 25,000 simulated users from one machine: 88.6% of requests failed (173,480 × 429 from the Traefik rate limit, 10,337 × 503, 2,514 × 502). This is an overload finding, not a pass. Target host redacted.',
+        wide: true
       },
       {
         src: '/images/projects/victory-school/prometheus-timeline-locust-b.webp',
         alt: 'Prometheus timeline of run B: site probe down, web pods ready between 0 and 3, school container restarts climbing to about 49 then resetting, 5xx rate peaking near 12.8 requests per second',
-        caption: 'Prometheus data during and after run B (16 Dec, UTC). The site probe was down for roughly 40 minutes, web pods were not ready for most of that time and container restarts kept climbing until the pods were replaced.'
+        caption: 'Prometheus data during and after run B (16 Dec, UTC). The site probe was down for roughly 40 minutes, web pods were not ready for most of that time and container restarts kept climbing until the pods were replaced.',
+        wide: true
       },
       {
         src: '/images/projects/victory-school/preinscription.webp',
