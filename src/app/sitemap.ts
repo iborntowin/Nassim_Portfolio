@@ -3,7 +3,7 @@ import { getAllProjects } from '@/lib/projects-data'
 import { CV_PATH, SITE_URL } from '@/lib/seo-config'
 
 // Bumped when the site content actually changes, so crawlers see a real signal.
-const LAST_UPDATED = new Date('2026-11-18')
+const LAST_UPDATED = new Date('2026-12-17')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllProjects()

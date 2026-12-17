@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronRight, Terminal, ArrowDown, Download } from 'lucide-react';
 
@@ -171,7 +171,7 @@ interface CodeHighlighterProps {
   sectionRefs: React.MutableRefObject<{ [key: string]: HTMLDivElement | null }>;
 }
 
-function CodeHighlighter({ code, highlightSection, sectionRefs }: CodeHighlighterProps) {
+function CodeHighlighterImpl({ code, highlightSection, sectionRefs }: CodeHighlighterProps) {
   const lines = code.split('\n');
   
   // Find which section each line belongs to
@@ -245,6 +245,10 @@ const techBadges = [
   { name: 'Nginx', section: 'nginx', color: 'from-green-500 to-green-600', icon: '🌐' },
   { name: 'Linux', section: 'linux', color: 'from-yellow-500 to-orange-500', icon: '🐧' }
 ];
+
+// The typing animation re-renders the hero 10x a second; memoising keeps the
+// whole syntax-highlighted document from being re-tokenised every tick.
+const CodeHighlighter = memo(CodeHighlighterImpl);
 
 export default function DevOpsHero() {
   const [currentRole, setCurrentRole] = useState(0);
@@ -332,15 +336,18 @@ export default function DevOpsHero() {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
-      {/* Background particles */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 opacity-20">
-          {staticParticles}
-        </div>
+    <div className="relative isolate min-h-[100svh] overflow-hidden bg-[#06060c]">
+      {/* Ambient background: aurora haze, engineering grid, dust */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-32 -top-40 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.30),transparent_65%)] blur-2xl animate-aurora-slow" />
+        <div className="absolute -right-40 -top-24 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22),transparent_65%)] blur-2xl animate-aurora-slower" />
+        <div className="absolute -bottom-56 left-1/3 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14),transparent_65%)] blur-2xl animate-aurora-slow" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_72%)]" />
+        <div className="absolute inset-0 opacity-40">{staticParticles}</div>
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#06060c] to-transparent" />
       </div>
 
-      <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-24 sm:pt-24 sm:pb-28">
+      <div className="relative z-20 mx-auto max-w-7xl px-6 pb-24 pt-24 sm:pb-32 sm:pt-32 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           {/* Left side - Content */}
@@ -367,18 +374,18 @@ export default function DevOpsHero() {
 
               {/* Name and title */}
               <div className="mb-6">
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-3 sm:mb-4 max-w-full break-words">
+                <h1 className="mb-3 max-w-full break-words text-5xl font-bold tracking-[-0.03em] text-white sm:mb-4 sm:text-6xl lg:text-[5.25rem] lg:leading-[0.95]">
                   Nassim{' '}
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">
+                  <span className="block animate-shimmer bg-gradient-to-r from-cyan-300 via-sky-400 to-purple-500 bg-clip-text text-transparent [background-size:200%_auto]">
                     Maaoui
                   </span>
                 </h1>
 
-                <div className="flex min-h-[2.5rem] flex-wrap items-baseline gap-x-2 text-xl font-semibold text-slate-400 sm:text-2xl lg:text-3xl">
+                <div className="flex min-h-[2.75rem] flex-wrap items-baseline gap-x-2 text-xl font-semibold text-slate-400 sm:text-2xl lg:text-3xl">
                   <span>I&apos;m {article}</span>
-                  <span className="text-blue-500 break-words">
+                  <span className="break-words bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
                     {displayText}
-                    <span className="ml-0.5 animate-pulse">|</span>
+                    <span className="ml-0.5 animate-pulse text-cyan-300">|</span>
                   </span>
                 </div>
               </div>
@@ -412,23 +419,27 @@ export default function DevOpsHero() {
                 <a
                   href="/cv/Nassim-Maaoui-CV.pdf"
                   download
-                  className="group relative px-7 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold rounded-xl hover:brightness-110 transition-all inline-flex items-center justify-center"
+                  className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-7 py-3.5 font-semibold text-white shadow-[0_14px_40px_-16px_rgba(34,211,238,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-16px_rgba(34,211,238,0.9)] focus-visible:-translate-y-0.5"
                 >
-                  <Download className="w-5 h-5 mr-2" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                  />
+                  <Download className="mr-2 w-5 h-5 transition-transform duration-300 group-hover:translate-y-0.5" />
                   Download CV
                 </a>
                 <button
                   onClick={() => document.getElementById('technical-portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="group px-7 py-3.5 border border-slate-600 text-slate-200 font-semibold rounded-xl hover:border-cyan-400 hover:text-cyan-300 transition-all inline-flex items-center justify-center"
+                  className="group inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] px-7 py-3.5 font-semibold text-slate-200 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-white/[0.06] hover:text-cyan-200"
                 >
                   View Projects
-                  <ArrowDown className="w-5 h-5 ml-2 group-hover:translate-y-1 transition-transform" />
+                  <ArrowDown className="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" />
                 </button>
                 <button
                   onClick={() => router.push('/terminal')}
-                  className="group px-7 py-3.5 text-slate-400 font-medium rounded-xl hover:text-cyan-300 transition-colors inline-flex items-center justify-center"
+                  className="group inline-flex items-center justify-center rounded-xl px-7 py-3.5 font-medium text-slate-400 transition-colors duration-300 hover:text-cyan-300"
                 >
-                  <Terminal className="w-5 h-5 mr-2" />
+                  <Terminal className="mr-2 w-5 h-5" />
                   Terminal mode
                 </button>
               </div>
@@ -453,10 +464,19 @@ export default function DevOpsHero() {
           {/* Right side - Code Display */}
           <div>
             <div className="relative">
+              {/* Ambient glow behind the editor */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_70%_20%,rgba(56,189,248,0.18),transparent_60%),radial-gradient(circle_at_20%_80%,rgba(124,58,237,0.20),transparent_60%)] blur-2xl"
+              />
               {/* Code editor */}
-              <div className="bg-slate-900 rounded-2xl shadow-2xl border border-gray-700 overflow-hidden">
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0a0e17]/90 shadow-[0_30px_80px_-30px_rgba(56,189,248,0.45)] backdrop-blur-xl">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
+                />
                 {/* Header */}
-                <div className="flex items-center justify-between px-6 py-4 bg-slate-800 border-b border-gray-700">
+                <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-6 py-4">
                   <div className="flex items-center space-x-3">
                     <div className="flex space-x-2">
                       <div className="w-3 h-3 bg-red-500 rounded-full"></div>
@@ -477,7 +497,7 @@ export default function DevOpsHero() {
                 {/* Code content */}
                 <div 
                   ref={codeContainerRef}
-                  className="p-6 h-96 overflow-y-auto bg-slate-900 scroll-smooth"
+                  className="h-96 overflow-y-auto bg-transparent p-6 scroll-smooth"
                 >
                   <CodeHighlighter 
                     code={fullCodeSnippet} 
@@ -495,8 +515,8 @@ export default function DevOpsHero() {
                     onClick={() => handleSectionClick(tech.section)}
                     className={`group flex items-center gap-2 backdrop-blur-sm border px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer
                       ${activeSection === tech.section 
-                        ? `bg-gradient-to-r ${tech.color} text-white border-transparent shadow-lg scale-110` 
-                        : 'bg-blue-500/10 border-blue-500/20 text-blue-500 hover:scale-110 hover:bg-blue-500/20'
+                        ? `bg-gradient-to-r ${tech.color} text-white border-transparent shadow-lg shadow-cyan-500/25 scale-105` 
+                        : 'border-white/10 bg-white/[0.04] text-slate-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.08] hover:text-white'
                       }`}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >

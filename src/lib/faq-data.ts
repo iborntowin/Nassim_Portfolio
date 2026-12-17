@@ -22,7 +22,12 @@ export const FAQS = [
   {
     question: 'Can I see the code?',
     answer:
-      'Public repositories are on GitHub. The Huawei and Felcloud work is internal, so it is documented as case studies with screenshots and can be walked through in an interview.',
+      'Public repositories are on GitHub. The Huawei, Felcloud and Victory School work is internal or private, so it is documented as case studies with screenshots and can be walked through in an interview.',
+  },
+  {
+    question: 'What is the Victory School project?',
+    answer:
+      'A client project: a school platform (a Gibbon fork with custom modules, PHP and MySQL) that I containerised and deployed on a single-node k3s cluster, with GitHub Actions releases by image digest, Prometheus and Grafana monitoring, encrypted backups and load and chaos tests. It is deployed and in testing. A 25,000-user overload test failed most requests and showed the saturation limit; gaps such as central logging and alert delivery are listed as next steps. The repository is private and can be walked through in an interview.',
   },
   {
     question: 'Are you open to relocating?',

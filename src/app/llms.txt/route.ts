@@ -42,6 +42,7 @@ export function GET() {
     '',
     '- Built a private OpenStack cloud from bare metal (Nova, Neutron, Cinder, Swift, Glance, Heat) with a Kubernetes layer via Kubespray and Calico.',
     '- Shipped an internal automation and monitoring platform at Huawei Technologies, used by the network operations team across 23 radio sites; it replaced a 30–60 minute manual check with a 4 second query.',
+    '- Deployed a school platform on a single-node k3s cluster (client project, in testing): GitHub Actions releases by image digest, Prometheus and Grafana monitoring, encrypted backups, chaos and Locust load tests. No high availability, central logging or alert delivery yet.',
     '- Works end to end on Linux administration, Ansible automation, observability with Prometheus and Grafana, and Python tooling.',
     '',
     '## Projects',

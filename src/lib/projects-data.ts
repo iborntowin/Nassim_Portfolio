@@ -43,12 +43,179 @@ export interface DetailedProject {
   impact: string[]
   keyFeatures: string[]
   architecture?: string
+  /** Planned work that is not implemented yet; rendered as a visible block on the detail page. */
+  knownGaps?: string[]
   timeline: string
   teamSize?: string
   role: string
 }
 
 const projectsData: DetailedProject[] = [
+  {
+    id: '12',
+    name: 'Victory School — Cloud-Native Platform Development & Deployment',
+    description:
+      'Client project: a school platform (PHP/Apache/MySQL) containerised and deployed on a single-node k3s cluster with automated releases, Prometheus/Grafana monitoring, encrypted backups and load and chaos testing. Deployed on a VPS and currently in testing and validation.',
+    longDescription:
+      'Victory School is a client project: a school management platform with a public site, online pre-registration, a back office and a family area. The application is a fork of Gibbon (PHP 8.3, Apache, MySQL, Twig) with custom Victory modules; Gibbon core is upstream work, not mine. My layer is the Victory modules, the deployment/ tree, the CI/CD pipeline, the monitoring stack and the tests. I containerised the application, deployed it on a single-node k3s cluster on a Contabo VPS (Ubuntu 24.04) with Kustomize, Traefik and cert-manager, wired GitHub Actions to deploy by image digest, and built Prometheus, Alertmanager and Grafana monitoring around it. I then tested it with Locust, k6 and chaos scripts. The platform is deployed and in testing and validation; the case study below includes a 25,000-user overload test that exposed its saturation limit, and the gaps that remain.',
+    category: 'DevOps',
+    techStack: [
+      { name: 'k3s', color: 'text-yellow-400 bg-yellow-400/10' },
+      { name: 'Kustomize', color: 'text-blue-400 bg-blue-400/10' },
+      { name: 'Traefik', color: 'text-cyan-400 bg-cyan-400/10' },
+      { name: 'cert-manager', color: 'text-teal-400 bg-teal-400/10' },
+      { name: 'GitHub Actions', color: 'text-slate-300 bg-slate-300/10' },
+      { name: 'GHCR', color: 'text-indigo-400 bg-indigo-400/10' },
+      { name: 'Podman', color: 'text-purple-400 bg-purple-400/10' },
+      { name: 'Prometheus', color: 'text-orange-500 bg-orange-500/10' },
+      { name: 'Alertmanager', color: 'text-red-400 bg-red-400/10' },
+      { name: 'Grafana', color: 'text-amber-400 bg-amber-400/10' },
+      { name: 'restic', color: 'text-emerald-400 bg-emerald-400/10' },
+      { name: 'Locust', color: 'text-green-400 bg-green-400/10' },
+      { name: 'k6', color: 'text-sky-400 bg-sky-400/10' },
+      { name: 'MySQL', color: 'text-blue-300 bg-blue-300/10' },
+      { name: 'PHP 8.3', color: 'text-violet-400 bg-violet-400/10' },
+      { name: 'Bash', color: 'text-lime-400 bg-lime-400/10' }
+    ],
+    stats: { stars: 0, forks: 0, commits: 0 },
+    featured: true,
+    images: [
+      {
+        src: '/images/projects/victory-school/architecture-diagram.webp',
+        alt: 'Architecture diagram: users reach Traefik, then the web app (2 to 8 autoscaled pods) and MySQL on one k3s node, with Prometheus and Grafana observing, encrypted backups, GitHub Actions releasing and Locust, k6 and chaos tests driving load',
+        caption: 'Platform architecture on one k3s node. The footer of the diagram lists what is not in place yet: central logs, tracing, alert delivery and off-site backup.'
+      },
+      {
+        src: '/images/projects/victory-school/grafana-overview-top.webp',
+        alt: 'Grafana dashboard Victory School overview, production, last 6 hours: website up 100 percent, 5 web pods ready, 27.7 requests per second, 0.00 percent 5xx; the Users online by role panel shows No data',
+        caption: 'Grafana overview, production, last 6 h. Some panels honestly show "No data" (users online by role); most series only start around 10:00, after a redeploy that morning.'
+      },
+      {
+        src: '/images/projects/victory-school/grafana-latency-uptime-tls.webp',
+        alt: 'Grafana panels, production, last 6 hours: average response time, Traefik p50/p95/p99 percentiles, website up/down timeline, probe response time and 87.9 days of TLS certificate left',
+        caption: 'Grafana, production, last 6 h: latency percentiles from Traefik, probe response time and TLS expiry. The public hostnames in the probe legends are redacted.'
+      },
+      {
+        src: '/images/projects/victory-school/locust-a-100-users.webp',
+        alt: 'Locust report for run A: 100 users, 9,926 requests, 0 failures, 160 ms 95th percentile',
+        caption: 'Locust run A, 100 simulated users for 4 min 15 s: 9,926 requests, 0 failures, p95 160 ms. Target host redacted.'
+      },
+      {
+        src: '/images/projects/victory-school/locust-b-25000-users.webp',
+        alt: 'Locust report for run B: ramp to 25,000 simulated users with 186,331 failed requests out of 210,245, 88.6 percent failures',
+        caption: 'Locust run B, ramp to 25,000 simulated users from one machine: 88.6% of requests failed (173,480 × 429 from the Traefik rate limit, 10,337 × 503, 2,514 × 502). This is an overload finding, not a pass. Target host redacted.'
+      },
+      {
+        src: '/images/projects/victory-school/prometheus-timeline-locust-b.webp',
+        alt: 'Prometheus timeline of run B: site probe down, web pods ready between 0 and 3, school container restarts climbing to about 49 then resetting, 5xx rate peaking near 12.8 requests per second',
+        caption: 'Prometheus data during and after run B (16 Dec, UTC). The site probe was down for roughly 40 minutes, web pods were not ready for most of that time and container restarts kept climbing until the pods were replaced.'
+      },
+      {
+        src: '/images/projects/victory-school/preinscription.webp',
+        alt: 'Victory School online pre-registration form, step 1 of 4, captured from the development stack',
+        caption: 'The pre-registration form (French UI), captured from the development stack. It is one of the public pages the load tests exercise.'
+      }
+    ],
+    workflow: [
+      {
+        title: 'Containerise',
+        description: 'A hardened, reproducible image of a PHP monolith',
+        icon: '📦',
+        details: [
+          'Multi-stage Containerfile; base image and composer pinned by digest',
+          'Apache and PHP run as non-root with a read-only root filesystem',
+          'Local builds with Podman; /healthz.php, /readyz.php and /metrics.php endpoints for probes and monitoring',
+          'Kustomize base and overlays for the k3s manifests'
+        ]
+      },
+      {
+        title: 'CI/CD',
+        description: 'Every release is an image digest, not a mutable tag',
+        icon: '🚀',
+        details: [
+          'GitHub Actions builds the app and backup images and pushes them to GHCR',
+          'SSH step runs deploy.sh on the server with the new digest',
+          'Rolling updates with maxUnavailable 0, a PodDisruptionBudget and startup, liveness and readiness probes',
+          'Rollback by re-running the workflow with the previous digests (not safe after a database schema change)'
+        ]
+      },
+      {
+        title: 'Observability',
+        description: 'Metrics, probes and alert rules on the cluster',
+        icon: '📈',
+        details: [
+          'Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics, blackbox-exporter and Traefik metrics',
+          '17 alert rules and a 41-panel Grafana dashboard provisioned from the repository',
+          'A custom /metrics.php endpoint exposing users online as the one business metric',
+          'Alertmanager has no receiver yet, so alerts are visible in Prometheus and Grafana but not delivered anywhere'
+        ]
+      },
+      {
+        title: 'Reliability and security',
+        description: 'Autoscaling, limits, isolation and recoverable data',
+        icon: '🛡️',
+        details: [
+          'HPA from 2 to 8 web pods on CPU and memory, with resource requests and limits',
+          'Default-deny NetworkPolicies, non-root read-only containers, all capabilities dropped',
+          'Traefik rate limit per visitor, TLS from cert-manager and Let’s Encrypt',
+          'Encrypted restic backups: nightly database dump, 5-minute binlog shipping, 15-minute file backup'
+        ]
+      },
+      {
+        title: 'Testing and what broke',
+        description: 'Load, chaos and an overload test that found the limit',
+        icon: '🧪',
+        details: [
+          'Locust run A: 100 users, 9,926 requests, 0 failures, p95 160 ms',
+          'Chaos test (16 Dec): every pod of two namespaces force-deleted every 15 s for 120 s; the site recovered and the data written during the test was preserved',
+          'Locust run B: ramp to 25,000 simulated users from one machine. 88.6% of requests failed, mostly 429 from the Traefik rate limit plus 502 and 503. The web pods failed probes and went into restart loops, and recovery took about 30 minutes',
+          'The k6 run for signed-in users missed its own thresholds (p95 1.57 s at 50 users); a capacity benchmark has not been run yet'
+        ]
+      }
+    ],
+    challenges: [
+      'Running a PHP monolith, a database, monitoring and backups on a single node without a managed platform underneath',
+      'Releasing without downtime while keeping the database safe',
+      'Knowing the real limits of the platform instead of assuming them',
+      'Keeping the monitoring honest: metrics that exist versus metrics that would be nice to have'
+    ],
+    solutions: [
+      'Kustomize overlays, resource limits and a priority class so monitoring and backups never starve the school',
+      'Digest-pinned images, maxUnavailable 0, a PodDisruptionBudget and three kinds of probes',
+      'Separate tests for component failure (chaos) and for overload (Locust), reported separately and not blended',
+      'A written list of known gaps kept next to the results'
+    ],
+    impact: [
+      'Deployed on a VPS with automated releases by image digest; in testing and validation',
+      '17 alert rules and a 41-panel dashboard covering traffic, latency, saturation, autoscaling, backups and TLS expiry',
+      'Self-recovery from component failure verified by a chaos test; the 25,000-user overload test found the saturation limit',
+      'Single node: no high-availability claim is made'
+    ],
+    keyFeatures: [
+      'k3s with Kustomize base and overlays',
+      'GitHub Actions to GHCR to SSH deploy by digest',
+      'HPA from 2 to 8 pods, PDB and rolling updates',
+      'Prometheus, Alertmanager and Grafana with 17 alert rules',
+      'Default-deny NetworkPolicies and hardened containers',
+      'Encrypted restic backups on three cadences',
+      'Locust, k6 and Bash chaos tests'
+    ],
+    knownGaps: [
+      'Centralised logging (Loki or ELK): today only Traefik access logs read with kubectl',
+      'Distributed tracing with OpenTelemetry',
+      'Alert notifications: Alertmanager has no receiver configured yet',
+      'Database metrics with mysqld_exporter',
+      'Off-site backup copy: backups currently live on the same server',
+      'Image and dependency scanning (Trivy) in CI',
+      'Capacity benchmark with CPU and memory recorded during the run',
+      'Single node: no high availability; rate limiting and autoscaling thresholds to be tuned after the overload test'
+    ],
+    architecture:
+      'Traefik terminates TLS (cert-manager and Let’s Encrypt) and applies a per-visitor rate limit, then routes to a web Deployment of Apache and PHP (2 to 8 pods behind an HPA and a PodDisruptionBudget) backed by a MySQL StatefulSet on persistent volumes. CronJobs ship encrypted restic backups. A monitoring namespace runs Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics and blackbox probes. Everything runs on one k3s node; releases arrive from GitHub Actions through GHCR by image digest.',
+    timeline: 'Dec 2026 – present',
+    teamSize: 'Solo, client project',
+    role: 'Cloud & DevOps engineer'
+  },
   {
     id: '9',
     name: 'HuaweiHelper — RAN Health Monitoring Platform',
@@ -319,6 +486,21 @@ const projectsData: DetailedProject[] = [
     stats: { stars: 0, forks: 0, commits: 0 },
     featured: true,
     images: [
+      {
+        src: '/images/projects/ansible-studio/arch-map.png',
+        alt: 'Ansible Studio architecture map showing four playbooks connected to plays, target groups, roles and six hosts',
+        caption: 'The architecture map — playbooks, plays, target groups, roles and hosts in four connected tiers, coloured by host status'
+      },
+      {
+        src: '/images/projects/ansible-studio/arch-map-targeting.png',
+        alt: 'Kubernetes playbook selected in the inspector with Host Targeting showing the k8s_cluster group and its hosts',
+        caption: 'Selecting a playbook shows exactly what it targets: the k8s_cluster group, its tags, roles and four member hosts'
+      },
+      {
+        src: '/images/projects/ansible-studio/arch-map-exclusions.png',
+        alt: 'Harden playbook selected showing an exclusion pattern that targets all hosts except monitor-01',
+        caption: 'Exclusion patterns are visualised too — Harden runs on every host except monitor-01'
+      },
       {
         src: '/images/projects/ansible-studio/workbench.png',
         alt: 'Ansible Studio editor showing the Kubespray playbook, the project tree and the live host inventory',
