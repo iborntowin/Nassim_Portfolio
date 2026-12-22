@@ -23,14 +23,14 @@ const experience: ExperienceItem[] = [
     location: 'Client project',
     kind: 'work',
     summary:
-      'Containerised and deployed a school platform on a single-node k3s cluster, with automated releases, monitoring, backups and load and chaos testing. Deployed and in testing and validation.',
+      'Containerised a school platform and run it on Kubernetes (k3s), live at victoryschoolvs.com and in its testing phase: released by a git push, watched every 15 seconds, backed up down to 5-minute binary logs, and tested to breaking point under supervision.',
     highlights: [
-      'GitHub Actions to GHCR to SSH deploy by image digest, with rolling updates and an HPA from 2 to 8 pods',
-      'Prometheus, Alertmanager and Grafana: 17 alert rules and a 41-panel dashboard',
-      'Chaos test recovered from forced pod deletion; a 25,000-user Locust run overloaded the platform and exposed its saturation limit',
-      'Known gaps documented: central logs, tracing, alert delivery, off-site backup'
+      'Self-hosted push-to-deploy by signed webhook with a smoke check and automatic rollback, rolling updates and an HPA from 2 to 8 pods',
+      'Prometheus, Alertmanager and Grafana (17 alert rules, 46 panels): zero minutes down since the build-out ended on 18 Dec 2026, 99.98% of checks answered over the last 24 h',
+      'Chaos drill: every pod force-deleted 6 times under load, back in 1 s with data intact; a supervised 25,000-user overload test found the ceiling of one node',
+      'Next steps written down: alert delivery, off-site backup copy, central logs and tracing'
     ],
-    stack: ['k3s', 'Kustomize', 'Traefik', 'GitHub Actions', 'Prometheus', 'Grafana', 'restic']
+    stack: ['k3s', 'Kustomize', 'Traefik', 'Podman', 'Prometheus', 'Grafana', 'restic']
   },
   {
     id: 1,

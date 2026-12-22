@@ -27,7 +27,7 @@ export const FAQS = [
   {
     question: 'What is the Victory School project?',
     answer:
-      'A client project: a school platform (a Gibbon fork with custom modules, PHP and MySQL) that I containerised and deployed on a single-node k3s cluster, with GitHub Actions releases by image digest, Prometheus and Grafana monitoring, encrypted backups and load and chaos tests. It is deployed and in testing. A 25,000-user overload test failed most requests and showed the saturation limit; gaps such as central logging and alert delivery are listed as next steps. The repository is private and can be walked through in an interview.',
+      'A client project: a school platform (a Gibbon fork with custom modules, PHP and MySQL) that I containerised and deployed on a single-node k3s cluster, with self-hosted push-to-deploy and automatic rollback, Prometheus and Grafana monitoring, encrypted backups and load and chaos tests. It is live at victoryschoolvs.com and in its testing phase. Since the build-out ended on 18 December 2026 the monitoring shows zero minutes with the site down; the only outages on record came from a supervised 25,000-user overload test and the build-out day. Next steps such as alert delivery and central logging are listed in the case study. The repository is private and can be walked through in an interview.',
   },
   {
     question: 'Are you open to relocating?',

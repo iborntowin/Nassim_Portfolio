@@ -16,22 +16,51 @@ export function StatsForChangelog() {
       content: (
         <div className="flex flex-col">
           <h2 className="mt-6 text-xl font-bold text-[var(--color-text-primary)] md:text-3xl">
-            Victory School — a school platform on k3s
+            Victory School — live on Kubernetes, watched minute by minute
           </h2>
           <p className="mb-6 mt-4 text-[var(--color-text-secondary)] leading-relaxed">
-            Client project, deployed and in testing. Containerised a PHP/MySQL school platform and
-            deployed it on a single-node k3s cluster with GitHub Actions releases by image digest,
-            Prometheus and Grafana monitoring (17 alert rules, 41 panels) and encrypted backups. A
-            chaos test showed recovery from component failure; a 25,000-user Locust run overloaded
-            it and found the saturation limit, which is written up with the remaining gaps.
+            Client project, live at victoryschoolvs.com and in its testing phase. I containerised a
+            PHP/MySQL school platform and run it on Kubernetes (k3s): a git push builds, rolls out and
+            smoke-tests each release, with automatic rollback; Prometheus and Grafana check the site
+            every 15 seconds; encrypted backups go down to 5-minute binary logs. I broke it on purpose
+            with a chaos drill and a supervised 25,000-user overload test, and since the build-out
+            ended the site has not had a minute down.
           </p>
+          <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              ["0 min", "down since the build-out ended (18 Dec 2026)"],
+              ["99.98%", "of public checks answered, last 24 h"],
+              ["1 s", "back after every pod was force-deleted 6 times"],
+              ["0", "server errors (5xx) in 24 h, p95 244 ms"],
+            ].map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-xl border border-[var(--color-secondary-background)] p-3"
+              >
+                <dt className="text-xl font-bold text-[var(--color-text-primary)] md:text-2xl">
+                  {value}
+                </dt>
+                <dd className="mt-1 text-xs leading-snug text-[var(--color-text-secondary)]">
+                  {label}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <Image
-            src="/images/projects/victory-school/architecture-diagram.webp"
-            height={860}
-            width={1600}
+            src="/images/projects/victory-school/platform-architecture.webp"
+            height={957}
+            width={1800}
             sizes="(max-width: 1024px) 92vw, 1088px"
             className="h-auto w-full rounded-xl border border-[var(--color-secondary-background)] md:rounded-2xl"
-            alt="Victory School architecture: Traefik, autoscaled web pods, MySQL, Prometheus and Grafana on one k3s node"
+            alt="Victory School architecture: Cloudflare, Traefik, autoscaled web pods and MySQL on one k3s node, with monitoring, encrypted backups and a self-hosted release pipeline from git push to smoke check"
+          />
+          <Image
+            src="/images/projects/victory-school/uptime-seven-days.webp"
+            height={1087}
+            width={1800}
+            sizes="(max-width: 1024px) 92vw, 1088px"
+            className="mt-4 h-auto w-full rounded-xl border border-[var(--color-secondary-background)] md:rounded-2xl"
+            alt="Seven days of Victory School production uptime, minute by minute: red minutes only during the supervised overload test and the build-out day, then no minute down from 18 December 2026"
           />
         </div>
       ),

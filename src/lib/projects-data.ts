@@ -55,11 +55,11 @@ export interface DetailedProject {
 const projectsData: DetailedProject[] = [
   {
     id: '12',
-    name: 'Victory School — Cloud-Native Platform Development & Deployment',
+    name: 'Victory School — A School Platform on Kubernetes, Live and Watched Minute by Minute',
     description:
-      'Client project: a school platform (PHP/Apache/MySQL) containerised and deployed on a single-node Kubernetes (k3s) cluster with automated releases, Prometheus/Grafana monitoring, encrypted backups and load and chaos testing. Deployed on a VPS and currently in testing and validation.',
+      'Client project, live at victoryschoolvs.com and in its testing phase: a PHP/MySQL school platform I containerised and run on Kubernetes (k3s), released by a git push with automatic rollback, watched by Prometheus and Grafana and backed up down to 5-minute binary logs. Since the build-out ended on 18 Dec 2026 the site has not had a single minute down.',
     longDescription:
-      'Victory School is a client project: a school management platform with a public site, online pre-registration, a back office and a family area. The application is a fork of Gibbon (PHP 8.3, Apache, MySQL, Twig) with custom Victory modules; Gibbon core is upstream work, not mine. My layer is the Victory modules, the deployment/ tree, the CI/CD pipeline, the monitoring stack and the tests. I containerised the application, deployed it on a single-node Kubernetes cluster (k3s, a lightweight certified Kubernetes distribution) on a Contabo VPS (Ubuntu 24.04) with Kustomize, Traefik and cert-manager, wired GitHub Actions to deploy by image digest, and built Prometheus, Alertmanager and Grafana monitoring around it. I then tested it with Locust, k6 and chaos scripts. The platform is deployed and in testing and validation; the case study below includes a 25,000-user overload test that exposed its saturation limit, and the gaps that remain.',
+      'Victory School is an online school in Tunisia: live classes in Arabic, English, French, Quran and Tunisian dialect, a public site in three languages, online pre-registration, a family portal and a back office. The application is a fork of Gibbon (PHP 8.3, Apache, MySQL) with custom Victory modules; Gibbon core is upstream work, not mine. My part is the platform that carries it and the proof that it holds. I containerised the application and deployed it on a single-node Kubernetes cluster (k3s) on a Contabo VPS behind Cloudflare, with Traefik, cert-manager, an autoscaled web tier, a MySQL StatefulSet and encrypted restic backups. Releases are self-hosted: a signed GitHub webhook makes the server build, roll out and smoke-test each push, and roll back on its own if the check fails. Prometheus, Alertmanager and a 46-panel Grafana dashboard watch the site from inside the cluster and from the public internet every 15 seconds. Then I tried to break it on purpose: a chaos drill that killed every pod six times under load, and a supervised 25,000-user overload test that found the ceiling of one node. Every outage on the record belongs to that supervised work. Since 18 December, the end of the build-out, the monitoring shows zero minutes with the site down. The platform is deployed and in its testing and validation phase.',
     category: 'DevOps',
     techStack: [
       { name: 'Kubernetes', color: 'text-blue-400 bg-blue-400/10' },
@@ -67,9 +67,9 @@ const projectsData: DetailedProject[] = [
       { name: 'Kustomize', color: 'text-blue-400 bg-blue-400/10' },
       { name: 'Traefik', color: 'text-cyan-400 bg-cyan-400/10' },
       { name: 'cert-manager', color: 'text-teal-400 bg-teal-400/10' },
-      { name: 'GitHub Actions', color: 'text-slate-300 bg-slate-300/10' },
-      { name: 'GHCR', color: 'text-indigo-400 bg-indigo-400/10' },
+      { name: 'Cloudflare', color: 'text-orange-400 bg-orange-400/10' },
       { name: 'Podman', color: 'text-purple-400 bg-purple-400/10' },
+      { name: 'GitHub webhooks', color: 'text-slate-300 bg-slate-300/10' },
       { name: 'Prometheus', color: 'text-orange-500 bg-orange-500/10' },
       { name: 'Alertmanager', color: 'text-red-400 bg-red-400/10' },
       { name: 'Grafana', color: 'text-amber-400 bg-amber-400/10' },
@@ -81,47 +81,67 @@ const projectsData: DetailedProject[] = [
       { name: 'Bash', color: 'text-lime-400 bg-lime-400/10' }
     ],
     stats: { stars: 0, forks: 0, commits: 0 },
+    liveUrl: 'https://victoryschoolvs.com',
     featured: true,
     images: [
       {
-        src: '/images/projects/victory-school/architecture-diagram.webp',
-        alt: 'Architecture diagram: users reach Traefik, then the web app (2 to 8 autoscaled pods) and MySQL on one k3s node, with Prometheus and Grafana observing, encrypted backups, GitHub Actions releasing and Locust, k6 and chaos tests driving load',
-        caption: 'Platform architecture on one k3s node. The footer of the diagram lists what is not in place yet: central logs, tracing, alert delivery and off-site backup.'
-      },
-      {
-        src: '/images/projects/victory-school/grafana-overview-top.webp',
-        alt: 'Grafana dashboard Victory School overview, production, last 6 hours: website up 100 percent, 5 web pods ready, 27.7 requests per second, 0.00 percent 5xx; the Users online by role panel shows No data',
-        caption: 'Grafana overview, production, last 6 h. Some panels honestly show "No data" (users online by role); most series only start around 10:00, after a redeploy that morning.',
+        src: '/images/projects/victory-school/live-site.webp',
+        alt: 'The live Victory School website on 22 December 2026, on a desktop and on a phone: French home page with the headline Apprendre, grandir et réussir ensemble, the five subjects and the pre-registration button',
+        caption: 'The live site, captured on 22 Dec 2026 on a desktop and on a phone. Every page here is served by the cluster described below.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-latency-uptime-tls.webp',
-        alt: 'Grafana panels, production, last 6 hours: average response time, Traefik p50/p95/p99 percentiles, website up/down timeline, probe response time and 87.9 days of TLS certificate left',
-        caption: 'Grafana, production, last 6 h: latency percentiles from Traefik, probe response time and TLS expiry. The public hostnames in the probe legends are redacted.',
+        src: '/images/projects/victory-school/platform-architecture.webp',
+        alt: 'Architecture diagram: families reach Cloudflare, then Traefik, an autoscaled Apache and PHP web tier of 2 to 8 pods and a MySQL StatefulSet on one k3s node; encrypted restic backups; a monitoring namespace with Prometheus, Alertmanager, Grafana and exporters; a six-step self-hosted release pipeline from git push to smoke check',
+        caption: 'The whole platform on one k3s node, and the six steps between a git push and a verified release. The footer lists what comes next.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/locust-a-100-users.webp',
-        alt: 'Locust report for run A: 100 users, 9,926 requests, 0 failures, 160 ms 95th percentile',
-        caption: 'Locust run A, 100 simulated users for 4 min 15 s: 9,926 requests, 0 failures, p95 160 ms. Target host redacted.',
+        src: '/images/projects/victory-school/uptime-seven-days.webp',
+        alt: 'Seven days of production uptime, minute by minute, 16 to 22 December 2026: red minutes only during the 16 December overload test and one minute on 17 December; from 18 December no minute down, 99.94 percent of checks answered, 0 server errors in 24 hours, p95 244 ms',
+        caption: 'A week of public checks, minute by minute, from Prometheus. Red is a minute when the site failed every check: 11 of the 12 fell inside the supervised overload test, the last one on the build-out day. Amber is a single slow check, traced to the probe side (DNS and TLS lookups, an hourly cache-drop cron) and fixed on 21 Dec.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/locust-b-25000-users.webp',
-        alt: 'Locust report for run B: ramp to 25,000 simulated users with 186,331 failed requests out of 210,245, 88.6 percent failures',
-        caption: 'Locust run B, ramp to 25,000 simulated users from one machine: 88.6% of requests failed (173,480 × 429 from the Traefik rate limit, 10,337 × 503, 2,514 × 502). This is an overload finding, not a pass. Target host redacted.',
+        src: '/images/projects/victory-school/grafana-24h-heartbeat-uptime.webp',
+        alt: 'Live Grafana dashboard, last 24 hours, 22 December 2026: a fully green website heartbeat, 0 minutes down in 24 hours, 99.98 percent uptime on both probed pages, average response 262 and 276 ms, 0.00 percent server errors and 2 web pods ready',
+        caption: 'Live Grafana, last 24 h: a fully green heartbeat, 0 minutes down, 99.98% uptime on both probed pages and 0.00% server errors. The 7-day figure (98.99%) still carries the 16 Dec overload test and will roll clean as that day leaves the window.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/prometheus-timeline-locust-b.webp',
-        alt: 'Prometheus timeline of run B: site probe down, web pods ready between 0 and 3, school container restarts climbing to about 49 then resetting, 5xx rate peaking near 12.8 requests per second',
-        caption: 'Prometheus data during and after run B (16 Dec, UTC). The site probe was down for roughly 40 minutes, web pods were not ready for most of that time and container restarts kept climbing until the pods were replaced.',
+        src: '/images/projects/victory-school/grafana-24h-traffic-latency.webp',
+        alt: 'Grafana panels, last 24 hours: Traefik requests per second by status class with no 5xx, error rate, average response time and p50, p95 and p99 response time percentiles',
+        caption: 'Traffic and latency over the same 24 h: no 5xx at all, median and p95 well under a second. The 4xx spikes are client errors on a very small volume. Probe hostnames redacted.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/preinscription.webp',
-        alt: 'Victory School online pre-registration form, step 1 of 4, captured from the development stack',
-        caption: 'The pre-registration form (French UI), captured from the development stack. It is one of the public pages the load tests exercise.'
+        src: '/images/projects/victory-school/grafana-24h-autoscaler.webp',
+        alt: 'Grafana autoscaler panels: web pods held at the minimum of 2 under normal traffic, with a ceiling of 8, and CPU and memory per pod far below the 70 and 80 percent targets',
+        caption: 'The autoscaler at rest: 2 web pods with room to grow to 8, CPU and memory far below their targets. Two pods are always serving, so a pod can fail or be replaced without a visitor noticing.',
+        wide: true
+      },
+      {
+        src: '/images/projects/victory-school/overload-test-grafana.webp',
+        alt: 'Grafana panels of the supervised overload test on 16 December 2026, 16:20 to 17:50 Tunis time: website flapping under the flood, the autoscaler at its ceiling, up to 65 requests per second with 5xx under the load, pod restarts climbing, then everything green from 17:25',
+        caption: 'The supervised overload test, as Grafana recorded it: a Locust ramp to 25,000 simulated users from one machine. The autoscaler hit its ceiling (4 pods then; 8 since), the rate limiter and the pods took the flood, and the site answered again at 17:25, a minute after the load ended. The web tier has since been given a ceiling of 8 pods.',
+        wide: true
+      },
+      {
+        src: '/images/projects/victory-school/grafana-24h-backups.webp',
+        alt: 'Grafana backup panels: time of the last database, files and binary-log backups, database backup age, hours since each job last succeeded, backup job runs with no failures, weekly repository check and prune, and the off-site copy job paused',
+        caption: 'Backups you can see: binary logs every 5 minutes, files every 15, the database nightly, a weekly integrity check and prune, with no failed run. The off-site copy is wired and waits for a second repository. Red timestamps are the panel default colour, not an error.',
+        wide: true
+      },
+      {
+        src: '/images/projects/victory-school/grafana-24h-server-resources.webp',
+        alt: 'Grafana server panels, last 24 hours: low CPU, memory and disk use, load average, network traffic and every Prometheus scrape target up',
+        caption: 'The node itself, last 24 h: plenty of headroom in CPU, memory and disk, and every scrape target up.',
+        wide: true
+      },
+      {
+        src: '/images/projects/victory-school/live-preinscription.webp',
+        alt: 'The live Victory School pre-registration form, step 1 of 4, identity of the parent and the student, in French',
+        caption: 'The live pre-registration form, step 1 of 4. It is one of the two pages the public probes check every 15 seconds.'
       }
     ],
     workflow: [
@@ -131,95 +151,109 @@ const projectsData: DetailedProject[] = [
         icon: '📦',
         details: [
           'Multi-stage Containerfile; base image and composer pinned by digest',
-          'Apache and PHP run as non-root with a read-only root filesystem',
-          'Local builds with Podman; /healthz.php, /readyz.php and /metrics.php endpoints for probes and monitoring',
-          'Kustomize base and overlays for the k3s manifests'
+          'Apache and PHP run as non-root with a read-only root filesystem and every capability dropped',
+          '/healthz.php, /readyz.php and /metrics.php endpoints for probes and monitoring',
+          'Kustomize base and overlays for the k3s manifests, one per server size'
         ]
       },
       {
-        title: 'CI/CD',
-        description: 'Every release is an image digest, not a mutable tag',
+        title: 'Release on a push',
+        description: 'From git push to a verified release, with no CI bill and no registry',
         icon: '🚀',
         details: [
-          'GitHub Actions builds the app and backup images and pushes them to GHCR',
-          'SSH step runs deploy.sh on the server with the new digest',
-          'Rolling updates with maxUnavailable 0, a PodDisruptionBudget and startup, liveness and readiness probes',
-          'Rollback by re-running the workflow with the previous digests (not safe after a database schema change)'
+          'A signed GitHub webhook reaches a small service on the server; it checks the HMAC signature and the branch',
+          'The server checks the scripts and manifests, builds the app and backup images with Podman and imports them into k3s',
+          'Rolling release with maxUnavailable 0 and a PodDisruptionBudget: two pods always serve while the new ones start',
+          'A smoke check follows every release (home page 200, two pods Ready); if it fails, the previous release is applied again on its own',
+          'It replaced the first pipeline (GitHub Actions to GHCR to SSH) when Actions became unavailable on the account'
         ]
       },
       {
-        title: 'Observability',
-        description: 'Metrics, probes and alert rules on the cluster',
+        title: 'Observe',
+        description: 'See the platform from inside the cluster and from the public internet',
         icon: '📈',
         details: [
           'Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics, blackbox-exporter and Traefik metrics',
-          '17 alert rules and a 41-panel Grafana dashboard provisioned from the repository',
-          'A custom /metrics.php endpoint exposing users online as the one business metric',
-          'Alertmanager has no receiver yet, so alerts are visible in Prometheus and Grafana but not delivered anywhere'
+          '17 alert rules and a 46-panel Grafana dashboard provisioned from git: heartbeat, uptime, latency percentiles, autoscaler, backup freshness, TLS expiry, server resources',
+          'Public HTTPS checks of the home and pre-registration pages every 15 seconds',
+          'A custom /metrics endpoint that counts visitors on the site and on the platform'
         ]
       },
       {
-        title: 'Reliability and security',
-        description: 'Autoscaling, limits, isolation and recoverable data',
+        title: 'Protect',
+        description: 'Autoscaling, isolation and data that can come back',
         icon: '🛡️',
         details: [
-          'HPA from 2 to 8 web pods on CPU and memory, with resource requests and limits',
-          'Default-deny NetworkPolicies, non-root read-only containers, all capabilities dropped',
-          'Traefik rate limit per visitor, TLS from cert-manager and Let’s Encrypt',
-          'Encrypted restic backups: nightly database dump, 5-minute binlog shipping, 15-minute file backup'
+          'HPA from 2 to 8 web pods on CPU and memory, with requests and limits on every container',
+          'Default-deny NetworkPolicies; Cloudflare in front, Traefik with a per-visitor rate limit, TLS from Let’s Encrypt',
+          'Encrypted restic backups: binary logs every 5 minutes, files every 15, the database nightly, a weekly check and prune',
+          'A scripted restore drill and backup freshness panels, so a stale backup shows up before it is needed'
         ]
       },
       {
-        title: 'Testing and what broke',
-        description: 'Load, chaos and an overload test that found the limit',
+        title: 'Break it on purpose',
+        description: 'Chaos and overload tests, supervised and written up',
         icon: '🧪',
         details: [
           'Locust run A: 100 users, 9,926 requests, 0 failures, p95 160 ms',
-          'Chaos test (16 Dec): every pod of two namespaces force-deleted every 15 s for 120 s; the site recovered and the data written during the test was preserved',
-          'Locust run B: ramp to 25,000 simulated users from one machine. 88.6% of requests failed, mostly 429 from the Traefik rate limit plus 502 and 503. The web pods failed probes and went into restart loops, and recovery took about 30 minutes',
-          'The k6 run for signed-in users missed its own thresholds (p95 1.57 s at 50 users); a capacity benchmark has not been run yet'
+          'Chaos drill (16 Dec): 60 concurrent clients while every pod of the school and of the monitoring stack was force-deleted 6 times, once every 15 s. Kubernetes rebuilt everything; the site answered 200 one second after the traffic stopped, the autoscaler had doubled the web tier, and the row written to MySQL before the test was still there',
+          'Locust run B (16 Dec): a ramp to 25,000 simulated users from one machine to find the ceiling of one node. The rate limiter answered 429 to most of the flood, the pods saturated and restarted, and the site answered again a minute after the load ended. The web tier ceiling has since been raised from 4 to 8 pods',
+          'Every test was planned and watched live, during the testing phase'
+        ]
+      },
+      {
+        title: 'Run it',
+        description: 'A quiet week in production after the build-out',
+        icon: '✅',
+        details: [
+          'Zero minutes with the site down since 18 Dec 2026, the end of the build-out',
+          '99.94% of public checks answered since then, 99.98% over the last 24 h',
+          '0 server errors (5xx) in the last 24 h, of 18.7k requests; p95 response time 244 ms',
+          'Slow checks on the probe side traced to an hourly cache-drop cron and DNS/TLS lookups, removed and fixed the same day'
         ]
       }
     ],
     challenges: [
-      'Running a PHP monolith, a database, monitoring and backups on a single node without a managed platform underneath',
-      'Releasing without downtime while keeping the database safe',
+      'Running a PHP monolith, a database, monitoring and backups on a single node, with no managed platform underneath',
+      'Releasing many times a day without taking the school offline',
       'Knowing the real limits of the platform instead of assuming them',
-      'Keeping the monitoring honest: metrics that exist versus metrics that would be nice to have'
+      'Telling a real outage apart from a slow probe'
     ],
     solutions: [
       'Kustomize overlays, resource limits and a priority class so monitoring and backups never starve the school',
-      'Digest-pinned images, maxUnavailable 0, a PodDisruptionBudget and three kinds of probes',
-      'Separate tests for component failure (chaos) and for overload (Locust), reported separately and not blended',
-      'A written list of known gaps kept next to the results'
+      'Rolling releases with two pods always serving, three kinds of probes, a smoke check and an automatic rollback',
+      'Supervised chaos and overload tests, reported separately, with the numbers kept',
+      'Per-minute check history in Prometheus, read against the server log, so every red minute has a cause'
     ],
     impact: [
-      'Deployed on a VPS with automated releases by image digest; in testing and validation',
-      '17 alert rules and a 41-panel dashboard covering traffic, latency, saturation, autoscaling, backups and TLS expiry',
-      'Self-recovery from component failure verified by a chaos test; the 25,000-user overload test found the saturation limit',
+      'Live at victoryschoolvs.com and in its testing phase, released by a git push with automatic rollback',
+      'Zero minutes down since the build-out ended (18 Dec 2026); 99.98% of checks answered over the last 24 h',
+      'Every outage on the record happened during supervised work: the overload test and the build-out day',
+      'Chaos drill passed: every pod killed 6 times under load, the site back 1 s after the traffic stopped, data intact',
+      '0 server errors over the last 24 h, p95 244 ms, backups down to 5-minute binary logs',
       'Single node: no high-availability claim is made'
     ],
     keyFeatures: [
-      'k3s with Kustomize base and overlays',
-      'GitHub Actions to GHCR to SSH deploy by digest',
-      'HPA from 2 to 8 pods, PDB and rolling updates',
-      'Prometheus, Alertmanager and Grafana with 17 alert rules',
+      'Kubernetes (k3s) with Kustomize base and overlays',
+      'Push-to-deploy by signed webhook, smoke check and automatic rollback',
+      'HPA from 2 to 8 pods, PodDisruptionBudget, rolling updates',
+      'Prometheus, Alertmanager and Grafana: 17 alert rules, 46 panels',
+      'Public HTTPS checks every 15 seconds',
       'Default-deny NetworkPolicies and hardened containers',
-      'Encrypted restic backups on three cadences',
-      'Locust, k6 and Bash chaos tests'
+      'Encrypted restic backups on four cadences',
+      'Supervised Locust, k6 and chaos tests'
     ],
     knownGaps: [
-      'Centralised logging (Loki or ELK): today only Traefik access logs read with kubectl',
-      'Distributed tracing with OpenTelemetry',
-      'Alert notifications: Alertmanager has no receiver configured yet',
+      'Alert delivery: Alertmanager has no receiver yet, so alerts show in Grafana but do not page anyone',
+      'Off-site backup copy: the job is ready and waits for a second repository',
+      'Centralised logging (Loki) and distributed tracing (OpenTelemetry)',
       'Database metrics with mysqld_exporter',
-      'Off-site backup copy: backups currently live on the same server',
-      'Image and dependency scanning (Trivy) in CI',
-      'Capacity benchmark with CPU and memory recorded during the run',
-      'Single node: no high availability; rate limiting and autoscaling thresholds to be tuned after the overload test'
+      'Image and dependency scanning (Trivy) in the release',
+      'A capacity benchmark for signed-in users (the first k6 run gave p95 1.57 s at 50 users, the tuning target)',
+      'Single node: no high availability'
     ],
     architecture:
-      'Traefik terminates TLS (cert-manager and Let’s Encrypt) and applies a per-visitor rate limit, then routes to a web Deployment of Apache and PHP (2 to 8 pods behind an HPA and a PodDisruptionBudget) backed by a MySQL StatefulSet on persistent volumes. CronJobs ship encrypted restic backups. A monitoring namespace runs Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics and blackbox probes. Everything runs on one k3s node; releases arrive from GitHub Actions through GHCR by image digest.',
+      'Cloudflare fronts the domain. Traefik terminates TLS (cert-manager and Let’s Encrypt) and applies a per-visitor rate limit, then routes to a web Deployment of Apache and PHP (2 to 8 pods behind an HPA and a PodDisruptionBudget) backed by a MySQL StatefulSet on retained volumes. CronJobs ship encrypted restic backups. A monitoring namespace runs Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics and blackbox probes. Everything runs on one k3s node; a push to the release branch reaches the server by signed webhook, which builds, rolls out, smoke-tests and, if needed, rolls back.',
     timeline: 'Dec 2026 – present',
     teamSize: 'Solo, client project',
     role: 'Cloud & DevOps engineer'

@@ -52,8 +52,8 @@ const AT_A_GLANCE = [
   },
   {
     label: 'Most recent work',
-    value: 'Internal platform at Huawei',
-    note: '23 radio sites · 30–60 minute manual check becomes 4 seconds',
+    value: 'Victory School on Kubernetes',
+    note: 'Live, released by a git push · 0 minutes down since 18 Dec 2026',
   },
 ]
 
