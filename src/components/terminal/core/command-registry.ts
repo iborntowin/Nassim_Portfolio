@@ -1,4 +1,5 @@
 import { getAllProjects, getProjectById, type DetailedProject } from '../../../lib/projects-data'
+import { createPortfolioCommands, COMMAND_PRIORITY } from './portfolio-commands'
 
 export interface CommandResult {
   success: boolean
@@ -118,13 +119,13 @@ export const SKILLS_DATA = {
 // About/Contact data
 export const ABOUT_DATA = {
   name: 'Nassim Maaoui',
-  title: 'Cloud Engineer & DevOps Architect',
+  title: 'Cloud & Infrastructure Engineer',
   location: 'Tunisia',
   email: 'nassimmaaoui@outlook.com',
   github: 'https://github.com/iborntowin',
   linkedin: 'https://www.linkedin.com/in/maaoui-nassim-1a5636279/',
-  bio: 'Passionate cloud engineer specializing in building scalable, cloud-native systems. Expert in DevOps automation, AI/ML integration, and modern web technologies.',
-  experience: '5+ years',
+  bio: 'Final-year Computer Engineering student at ESPRIT, specialising in cloud and network architecture.',
+  experience: 'Four internships and a client platform in production',
   specializations: [
     'Cloud-Native Architecture',
     'DevOps & CI/CD Automation',
@@ -142,7 +143,7 @@ export const ABOUT_DATA = {
 }
 
 // Command implementations
-export const COMMAND_REGISTRY: Record<string, Command> = {
+const BASE_COMMANDS: Record<string, Command> = {
   // System commands
   help: {
     name: 'help',
@@ -2456,6 +2457,21 @@ export const COMMAND_REGISTRY: Record<string, Command> = {
 
 }
 
+// The portfolio commands replace any older demo command with the same name.
+export const COMMAND_REGISTRY: Record<string, Command> = {
+  ...BASE_COMMANDS,
+  ...createPortfolioCommands(BASE_COMMANDS)
+}
+
+/** True when the input starts with a command the terminal knows (for live highlighting). */
+export function isKnownCommand(input: string): boolean {
+  const trimmed = input.trim().toLowerCase()
+  if (!trimmed) return false
+  if (Object.keys(COMMAND_REGISTRY).some(k => k.includes(' ') && (trimmed === k || trimmed.startsWith(k + ' ')))) return true
+  const first = trimmed.split(/\s+/)[0]
+  return Boolean(COMMAND_REGISTRY[first] || Object.values(COMMAND_REGISTRY).some(c => c.aliases?.includes(first)))
+}
+
 // Auto-completion suggestions
 export function getCommandSuggestions(input: string): string[] {
   if (!input || input.trim() === '') {
@@ -2466,9 +2482,14 @@ export function getCommandSuggestions(input: string): string[] {
   const aliases = Object.values(COMMAND_REGISTRY).flatMap(cmd => cmd.aliases || [])
   const allCommands = Array.from(new Set([...commands, ...aliases])) // Remove duplicates
   
+  const rank = (c: string) => {
+    const i = COMMAND_PRIORITY.indexOf(c)
+    if (i !== -1) return i
+    return COMMAND_REGISTRY[c] ? 100 + c.length : 200 + c.length // commands before aliases
+  }
   const matches = allCommands
     .filter(cmd => cmd.toLowerCase().startsWith(input.toLowerCase()))
-    .sort((a, b) => a.length - b.length) // Sort by length (shorter first)
+    .sort((a, b) => rank(a) - rank(b))
   
   // Return up to 15 matches
   return matches.slice(0, 15)
@@ -2499,6 +2520,27 @@ export function parseCommand(input: string): { command: string; args: string[] }
   return { command, args }
 }
 
+/** The registered command nearest to a typo, by edit distance. */
+function closestCommand(word: string): string | null {
+  const names = Object.keys(COMMAND_REGISTRY).filter(n => !n.includes(' ') && !COMMAND_REGISTRY[n].hidden)
+  let best: string | null = null
+  let bestD = Infinity
+  for (const n of names) {
+    const d = editDistance(word.toLowerCase(), n)
+    if (d < bestD) { bestD = d; best = n }
+  }
+  return bestD <= Math.max(1, Math.floor(word.length / 3)) ? best : null
+}
+
+function editDistance(a: string, b: string): number {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+  return dp[a.length][b.length]
+}
+
 // Execute command
 export async function executeCommand(
   input: string, 
@@ -2519,13 +2561,12 @@ export async function executeCommand(
     Object.values(COMMAND_REGISTRY).find(c => c.aliases?.includes(command))
 
   if (!cmd) {
+    const close = closestCommand(command)
     return {
       success: false,
       output: [
-        `Command not found: ${command}`,
-        '',
-        '💡 Type "help" to see available commands',
-        '💡 Use Tab for auto-completion'
+        `zsh: command not found: ${command}`,
+        close ? `{c:dim}did you mean{/} {c:ok}${close}{/}{c:dim}? · type{/} {c:ok}help{/} {c:dim}for everything{/}` : `{c:dim}type{/} {c:ok}help{/} {c:dim}for everything this terminal knows{/}`
       ],
       type: 'error'
     }

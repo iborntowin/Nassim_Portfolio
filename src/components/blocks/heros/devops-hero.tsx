@@ -2,7 +2,7 @@
 
 import { memo, useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronRight, Terminal, ArrowDown, Download } from 'lucide-react';
+import { ChevronRight, ArrowDown, Download } from 'lucide-react';
 
 const TYPING_SPEED = 100;
 const PAUSE_DURATION = 2000;
@@ -414,33 +414,41 @@ export default function DevOpsHero() {
                 ))}
               </div>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-10">
-                <a
-                  href="/cv/Nassim-Maaoui-CV.pdf"
-                  download
-                  className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-7 py-3.5 font-semibold text-white shadow-[0_14px_40px_-16px_rgba(34,211,238,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-16px_rgba(34,211,238,0.9)] focus-visible:-translate-y-0.5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                  />
-                  <Download className="mr-2 w-5 h-5 transition-transform duration-300 group-hover:translate-y-0.5" />
-                  Download CV
-                </a>
+              {/* CTA Buttons: the CV and the terminal carry equal weight */}
+              <div className="mb-10 max-w-xl">
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href="/cv/Nassim-Maaoui-CV.pdf"
+                    download
+                    className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 text-sm font-semibold text-cyan-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/70 hover:bg-cyan-400/15 hover:text-white sm:text-base"
+                  >
+                    <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5 sm:h-5 sm:w-5" />
+                    Download CV
+                  </a>
+                  <button
+                    onClick={() => router.push('/terminal')}
+                    aria-label="Open the terminal version of this portfolio"
+                    className="hero-term-cta group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden sm:justify-start rounded-xl border border-white/10 bg-[#07080d] px-3 font-mono text-[13px] text-slate-200 shadow-[0_0_0_1px_rgba(56,189,248,0.08),0_14px_40px_-20px_rgba(56,189,248,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:shadow-[0_0_0_1px_rgba(56,189,248,0.25),0_18px_50px_-18px_rgba(56,189,248,0.9)] sm:px-4 sm:text-[15px]"
+                  >
+                    <span aria-hidden="true" className="hidden shrink-0 gap-1 sm:flex">
+                      <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+                      <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+                      <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+                    </span>
+                    <span className="min-w-0 truncate">
+                      <span className="text-violet-300">~</span>
+                      <span className="text-cyan-400"> ❯ </span>
+                      <span className="font-semibold text-emerald-300">./terminal</span>
+                      <span className="hero-term-cursor" aria-hidden="true" />
+                    </span>
+                  </button>
+                </div>
                 <button
                   onClick={() => document.getElementById('technical-portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="group inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] px-7 py-3.5 font-semibold text-slate-200 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-white/[0.06] hover:text-cyan-200"
+                  className="group mt-3 inline-flex items-center text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300"
                 >
-                  View Projects
-                  <ArrowDown className="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" />
-                </button>
-                <button
-                  onClick={() => router.push('/terminal')}
-                  className="group inline-flex items-center justify-center rounded-xl px-7 py-3.5 font-medium text-slate-400 transition-colors duration-300 hover:text-cyan-300"
-                >
-                  <Terminal className="mr-2 w-5 h-5" />
-                  Terminal mode
+                  or scroll to the projects
+                  <ArrowDown className="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                 </button>
               </div>
 

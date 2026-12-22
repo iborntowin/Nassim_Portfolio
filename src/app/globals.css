@@ -555,3 +555,221 @@ p {
     transform: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   cloud-console — the /terminal page
+   Colours come from --t-* variables set by the active theme.
+   ═══════════════════════════════════════════════════════════════ */
+
+.term-root {
+  font-family: var(--font-geist-mono), ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  font-variant-ligatures: none;
+}
+
+.term-aurora {
+  background:
+    radial-gradient(60% 50% at 12% 0%, var(--t-glow), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, var(--t-glow2), transparent 70%);
+  opacity: 0.55;
+  filter: blur(10px);
+}
+
+.term-window {
+  background: color-mix(in srgb, var(--t-bg) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--t-fg) 10%, transparent);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 30px 80px -30px var(--t-glow),
+    inset 0 1px 0 color-mix(in srgb, var(--t-fg) 6%, transparent);
+  backdrop-filter: blur(18px);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+@media (min-width: 640px) {
+  .term-window { border-radius: 14px; }
+}
+.term-window.term-legend {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px #fbbf24, 0 0 60px -10px rgba(251, 191, 36, 0.6);
+}
+
+.term-titlebar {
+  background: color-mix(in srgb, var(--t-fg) 4%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--t-fg) 8%, transparent);
+}
+.term-light {
+  position: relative;
+  display: inline-flex;
+  height: 12px;
+  width: 12px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.55);
+}
+.term-light span { opacity: 0; transition: opacity 0.15s; }
+.group:hover .term-light span,
+.term-light:focus-visible span { opacity: 1; }
+
+/* The screen: scanlines and a faint vignette, CRT without the blur. */
+.term-screen {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--t-accent) 45%, transparent) transparent;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--t-accent) 14%, transparent);
+}
+.term-window { position: relative; }
+.term-window::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 3px),
+    radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.35));
+  mix-blend-mode: overlay;
+}
+.term-theme-amber .term-screen { text-shadow: 0 0 6px rgba(255, 176, 0, 0.45); }
+.term-theme-matrix .term-screen { text-shadow: 0 0 6px rgba(34, 197, 94, 0.45); }
+
+.term-line { animation: term-in 0.16s ease-out both; }
+@keyframes term-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+
+.term-scroll-x { scrollbar-width: none; }
+.term-scroll-x::-webkit-scrollbar { display: none; }
+
+/* Powerline segments */
+.seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px 0 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
+  margin-right: -6px;
+  text-shadow: none;
+}
+.seg-first {
+  padding-left: 10px;
+  border-radius: 6px 0 0 6px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+
+/* The prompt line */
+.term-input {
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  margin: 0;
+}
+.term-input:focus,
+.term-input:focus-visible { outline: none !important; box-shadow: none !important; }
+.term-input::selection { background: color-mix(in srgb, var(--t-accent) 35%, transparent); color: transparent; }
+
+.term-cursor {
+  background: var(--t-cursor);
+  color: var(--t-bg);
+  box-shadow: 0 0 12px var(--t-glow);
+  animation: term-blink 1.05s steps(1, end) infinite;
+  border-radius: 1px;
+}
+.term-root:not(:focus-within) .term-cursor {
+  background: transparent;
+  color: inherit;
+  outline: 1px solid var(--t-cursor);
+  outline-offset: -1px;
+  animation: none;
+  box-shadow: none;
+}
+@keyframes term-blink {
+  0%, 55% { background: var(--t-cursor); color: var(--t-bg); }
+  56%, 100% { background: transparent; color: inherit; box-shadow: none; }
+}
+.term-ghost { color: var(--t-dim); opacity: 0.8; text-shadow: none; }
+.term-placeholder { color: var(--t-dim); opacity: 0.6; text-shadow: none; }
+.term-chevron { text-shadow: 0 0 10px var(--t-glow); }
+
+.term-spinner::after {
+  content: '⠋';
+  display: inline-block;
+  margin-left: 4px;
+  animation: term-spin 0.8s steps(1, end) infinite;
+}
+@keyframes term-spin {
+  0% { content: '⠋'; } 10% { content: '⠙'; } 20% { content: '⠹'; } 30% { content: '⠸'; } 40% { content: '⠼'; }
+  50% { content: '⠴'; } 60% { content: '⠦'; } 70% { content: '⠧'; } 80% { content: '⠇'; } 90% { content: '⠏'; }
+}
+
+/* zsh-style completion menu */
+.term-menu-item {
+  padding: 1px 6px;
+  border-radius: 3px;
+  text-shadow: none;
+}
+.term-menu-item:hover { background: color-mix(in srgb, var(--t-accent) 12%, transparent); }
+.term-menu-item.is-active { background: var(--t-accent); }
+.term-menu-item:focus-visible { outline: 1px solid var(--t-accent); outline-offset: 0; }
+
+/* tmux-style status bar */
+.term-status {
+  background: color-mix(in srgb, var(--t-fg) 5%, var(--t-bg));
+  border-top: 1px solid color-mix(in srgb, var(--t-fg) 8%, transparent);
+  padding-right: 0;
+}
+.term-status-session { background: var(--t-accent); color: var(--t-bg); }
+.term-status-clock { background: var(--t-seg3); color: var(--t-fg); }
+.term-chip {
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--t-dim);
+  transition: color 0.15s, background-color 0.15s;
+}
+.term-chip:hover,
+.term-chip:focus-visible {
+  color: var(--t-bg);
+  background: var(--t-accent2);
+  outline: none;
+}
+.term-pulse {
+  height: 7px;
+  width: 7px;
+  border-radius: 9999px;
+  background: var(--t-ok);
+  box-shadow: 0 0 0 0 var(--t-ok);
+  animation: term-pulse 2s ease-out infinite;
+}
+@keyframes term-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--t-ok) 70%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-line, .term-cursor, .term-pulse, .term-spinner::after { animation: none !important; }
+}
+
+/* ── homepage: the terminal call to action ── */
+.hero-term-cta .hero-term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #38bdf8;
+  animation: term-blink-hero 1.05s steps(1, end) infinite;
+}
+@keyframes term-blink-hero { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-term-cta .hero-term-cursor { animation: none; } }
+.term-art { line-height: 1.05; }

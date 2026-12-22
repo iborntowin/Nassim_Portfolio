@@ -1,189 +1,155 @@
 "use client"
 
-import { forwardRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { HoverTransition, FocusTransition } from '../effects/smooth-transitions'
+import { forwardRef, memo } from 'react'
+import { isKnownCommand } from '../core/command-registry'
 
-interface TerminalInputProps {
+type Token = { text: string; color: string; weight?: number }
+
+/** Splits a command line into coloured tokens, zsh-syntax-highlighting style. */
+function tokenize(value: string): Array<Token & { start: number }> {
+  const known = isKnownCommand(value)
+  const out: Array<Token & { start: number }> = []
+  const re = /(\s+)|([^\s]+)/g
+  let m: RegExpExecArray | null
+  let first = true
+  while ((m = re.exec(value))) {
+    if (m[1]) {
+      out.push({ text: m[1], color: 'inherit', start: m.index })
+      continue
+    }
+    const word = m[2]
+    let color = 'var(--t-info)'
+    let weight: number | undefined
+    if (first) {
+      color = known ? 'var(--t-ok)' : 'var(--t-err)'
+      weight = 600
+      first = false
+    } else if (word.startsWith('-')) color = 'var(--t-warn)'
+    else if (/^\d+$/.test(word)) color = 'var(--t-accent2)'
+    out.push({ text: word, color, weight, start: m.index })
+  }
+  return out
+}
+
+/** A finished command, coloured. */
+export const HighlightedCommand = memo(function HighlightedCommand({ value }: { value: string }) {
+  return (
+    <>
+      {tokenize(value).map((t) => (
+        <span key={t.start} style={{ color: t.color, fontWeight: t.weight }}>
+          {t.text}
+        </span>
+      ))}
+    </>
+  )
+})
+
+/** The coloured characters between two positions of the line being typed. */
+function Slice({ tokens, from, to }: { tokens: ReturnType<typeof tokenize>; from: number; to: number }) {
+  if (from >= to) return null
+  return (
+    <>
+      {tokens.map((t) => {
+        const end = t.start + t.text.length
+        if (end <= from || t.start >= to) return null
+        const text = t.text.slice(Math.max(0, from - t.start), Math.min(t.text.length, to - t.start))
+        return (
+          <span key={t.start} style={{ color: t.color, fontWeight: t.weight }}>
+            {text}
+          </span>
+        )
+      })}
+    </>
+  )
+}
+
+interface PromptProps {
   user: string
   host: string
   path: string
-  value: string
-  onChange: (value: string) => void
-  onKeyDown: (e: React.KeyboardEvent) => void
-  suggestions: string[]
-  showSuggestions: boolean
-  isProcessing: boolean
+  theme: string
   legendMode?: boolean
-  onFocus?: () => void
+  clock: string
 }
 
+/** The first line of the starship-style prompt: powerline segments and a right-hand clock. */
+export function Prompt({ user, host, path, theme, legendMode, clock }: PromptProps) {
+  const short = path.replace(/^\/home\/nassim/, '~') || '~'
+  return (
+    <div className="flex min-w-0 items-center text-[12px] leading-none sm:text-[13px]">
+      <span className="mr-1.5 select-none" style={{ color: 'var(--t-dim)' }}>╭─</span>
+      <span className="seg seg-first" style={{ background: legendMode ? '#fbbf24' : 'var(--t-seg1)', color: 'var(--t-seg-fg)' }}>
+        {legendMode ? '♛ ' : ''}{user}<span className="hidden sm:inline">@{host}</span>
+      </span>
+      <span className="seg" style={{ background: 'var(--t-seg2)', color: 'var(--t-seg-fg)' }}>{short}</span>
+      <span className="seg hidden sm:inline-flex" style={{ background: 'var(--t-seg3)', color: 'var(--t-fg)' }}>⎈ k3s:victory</span>
+      <span className="seg seg-last hidden md:inline-flex" style={{ background: 'var(--t-seg3)', color: 'var(--t-dim)' }}>⎇ main · {theme}</span>
+      <span className="ml-auto hidden select-none pl-3 sm:inline" style={{ color: 'var(--t-dim)' }}>
+        <span style={{ color: 'var(--t-ok)' }}>✔</span> {clock}
+      </span>
+    </div>
+  )
+}
+
+interface TerminalInputProps {
+  value: string
+  caret: number
+  ghost: string
+  isProcessing: boolean
+  onChange: (value: string, caret: number) => void
+  onCaret: (caret: number) => void
+  onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void
+}
+
+/**
+ * A real input, invisible, laid exactly over a rendered copy of the line: the copy
+ * carries the colours, the block cursor and the grey suggestion, the input carries
+ * the keyboard, selection, paste and the phone keyboard.
+ */
 export const TerminalInput = forwardRef<HTMLInputElement, TerminalInputProps>(
-  ({ 
-    user, 
-    host, 
-    path, 
-    value, 
-    onChange, 
-    onKeyDown, 
-    suggestions, 
-    showSuggestions, 
-    isProcessing,
-    legendMode,
-    onFocus
-  }, ref) => {
-    const promptColor = legendMode ? 'text-yellow-400' : 'text-green-400'
-    const inputColor = legendMode ? 'text-yellow-200' : 'text-white'
+  ({ value, caret, ghost, isProcessing, onChange, onCaret, onKeyDown }, ref) => {
+    const tokens = tokenize(value)
+    const at = value.slice(caret, caret + 1)
+    const showGhost = Boolean(ghost) && caret === value.length && !isProcessing
 
     return (
-      <div className="relative">
-        {/* Command Input Line */}
-        <motion.div 
-          className="flex items-center gap-2 mt-2"
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-        >
-          {/* Prompt */}
-          <motion.span
-            className={`font-mono text-sm ${promptColor} shrink-0`}
-            animate={legendMode ? {
-              textShadow: '0 0 10px #fbbf24'
-            } : {}}
-          >
-            {user}@{host}
-            <span className="hidden sm:inline">:{path}</span>
-            $
-          </motion.span>
-          
-          {/* Input */}
-          <FocusTransition className="flex-1 relative">
-            <input
-              ref={ref}
-              type="text"
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
-              onKeyDown={onKeyDown}
-              onFocus={(e) => {
-                // Ensure cursor is at the end
-                e.target.setSelectionRange(e.target.value.length, e.target.value.length)
-                onFocus?.()
-              }}
-              onBlur={(e) => {
-                // Prevent losing focus unless clicking outside terminal
-                if (!e.relatedTarget || !e.currentTarget.closest('.terminal-container')?.contains(e.relatedTarget as Node)) {
-                  setTimeout(() => {
-                    if (ref && 'current' in ref && ref.current) {
-                      ref.current.focus()
-                    }
-                  }, 100)
-                }
-              }}
-              disabled={isProcessing}
-              className={`w-full bg-transparent border-none outline-none font-mono text-sm ${inputColor} placeholder-gray-500 caret-transparent`}
-            aria-label="Terminal input"
-              placeholder={isProcessing ? "Processing..." : "Type a command..."}
-              autoComplete="off"
-              spellCheck={false}
-              autoFocus
-            />
-            
-            {/* Custom Cursor */}
-            <motion.div
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 1, repeat: Infinity }}
-              className={`absolute top-0 ${legendMode ? 'bg-yellow-400' : 'bg-green-400'} w-2 h-5`}
-              style={{ 
-                left: `${value.length * 0.6}em`,
-                display: isProcessing ? 'none' : 'block'
-              }}
-            />
-          </FocusTransition>
-
-          {/* Processing Indicator */}
-          {isProcessing && (
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-              className={`w-4 h-4 border-2 border-t-transparent rounded-full ${
-                legendMode ? 'border-yellow-400' : 'border-green-400'
-              }`}
-            />
-          )}
-        </motion.div>
-
-        {/* Auto-completion Suggestions */}
-        <AnimatePresence mode="wait">
-          {showSuggestions && suggestions.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`absolute top-full left-0 mt-2 bg-gray-900/98 backdrop-blur-md border-2 ${
-                legendMode ? 'border-yellow-400/40' : 'border-green-400/40'
-              } rounded-lg shadow-2xl z-50 w-full max-w-2xl`}
-              style={{
-                maxHeight: '380px',
-                overflowY: 'auto',
-                scrollbarWidth: 'thin',
-                scrollbarColor: legendMode ? '#fbbf24 #1f2937' : '#22c55e #1f2937'
-              }}
-            >
-              <div className="p-3">
-                <div className={`text-xs font-bold ${
-                  legendMode ? 'text-yellow-400' : 'text-green-400'
-                } mb-2 px-2 sticky top-0 bg-gray-900/98 backdrop-blur-md pb-2 z-10 border-b ${
-                  legendMode ? 'border-yellow-400/30' : 'border-green-400/30'
-                }`}>
-                  💡 Available Commands ({suggestions.length})
-                </div>
-                <div className="space-y-1 mt-2">
-                {suggestions.map((suggestion, index) => (
-                  <HoverTransition key={`${suggestion}-${index}`}>
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.02, duration: 0.2 }}
-                      className={`px-4 py-2.5 text-sm font-mono cursor-pointer rounded-md transition-all duration-150 ${
-                        legendMode 
-                          ? 'text-yellow-100 hover:bg-yellow-400/20 hover:text-yellow-50 hover:border-yellow-400/50' 
-                          : 'text-green-200 hover:bg-green-400/20 hover:text-green-50 hover:border-green-400/50'
-                      } border border-transparent hover:shadow-md hover:translate-x-1`}
-                      onClick={() => {
-                        onChange(suggestion + ' ')
-                      }}
-                    >
-                      <span className={`mr-2 ${legendMode ? 'text-yellow-400' : 'text-green-400'}`}>›</span>
-                      {suggestion}
-                    </motion.div>
-                  </HoverTransition>
-                ))}
-                </div>
-                
-                {/* Keyboard hints */}
-                <div className={`border-t ${
-                  legendMode ? 'border-yellow-400/30' : 'border-green-400/30'
-                } mt-3 pt-3 px-2 sticky bottom-0 bg-gray-900/98 backdrop-blur-md`}>
-                  <div className="text-xs text-gray-400 flex gap-4">
-                    <span className="flex items-center gap-1">
-                      <kbd className="px-1.5 py-0.5 bg-gray-800 rounded text-[10px]">Tab</kbd> Complete
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <kbd className="px-1.5 py-0.5 bg-gray-800 rounded text-[10px]">↑↓</kbd> History
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <kbd className="px-1.5 py-0.5 bg-gray-800 rounded text-[10px]">Esc</kbd> Close
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      <div className="flex min-w-0 items-baseline gap-2">
+        <span className="select-none" style={{ color: 'var(--t-dim)' }}>╰─</span>
+        <span className="term-chevron select-none font-bold" style={{ color: isProcessing ? 'var(--t-dim)' : 'var(--t-accent)' }}>❯</span>
+        <div className="relative min-w-0 flex-1">
+          <div aria-hidden="true" className="pointer-events-none whitespace-pre-wrap break-all">
+            <Slice tokens={tokens} from={0} to={caret} />
+            {!isProcessing && (
+              <span className="term-cursor">{at === '' || at === ' ' ? '\u00a0' : at}</span>
+            )}
+            {isProcessing && at && <span>{at}</span>}
+            <Slice tokens={tokens} from={caret + 1} to={value.length} />
+            {showGhost && <span className="term-ghost">{ghost}</span>}
+            {value === '' && !isProcessing && (
+              <span className="term-placeholder">
+                {' '}type <span style={{ color: 'var(--t-ok)' }}>help</span>, or start typing: suggestions appear in grey
+              </span>
+            )}
+            {isProcessing && <span className="term-spinner" style={{ color: 'var(--t-accent)' }} />}
+          </div>
+          <input
+            ref={ref}
+            type="text"
+            value={value}
+            onChange={(e) => onChange(e.target.value, e.target.selectionStart ?? e.target.value.length)}
+            onKeyDown={onKeyDown}
+            onSelect={(e) => onCaret(e.currentTarget.selectionStart ?? value.length)}
+            className="term-input absolute inset-0 h-full w-full"
+            aria-label="Terminal command"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="send"
+          />
+        </div>
       </div>
     )
   }
 )
-
 TerminalInput.displayName = 'TerminalInput'
