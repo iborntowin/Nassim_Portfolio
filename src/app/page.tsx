@@ -26,6 +26,8 @@ const TechnicalPortfolioSection = dynamic(
   () => import('@/components/blocks/project-showcase/technical-portfolio-section')
 )
 
+const DeployMe = dynamic(() => import('@/components/blocks/finale/deploy-me'))
+
 const OpenSourcePanel = dynamic(() => import('@/components/blocks/open-source/open-source-panel'))
 
 export const metadata: Metadata = {
@@ -129,6 +131,11 @@ export default function HomePage() {
         {/* Recruiter questions */}
         <Reveal>
           <RecruiterFaq />
+        </Reveal>
+
+        {/* Finale: deploy me to your team */}
+        <Reveal>
+          <DeployMe projectCount={projects.length} />
         </Reveal>
 
         {/* Contact */}
