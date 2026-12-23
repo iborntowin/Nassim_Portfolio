@@ -19,7 +19,13 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Package,
-  FileBarChart2
+  FileBarChart2,
+  Building2,
+  Receipt,
+  History,
+  Scale,
+  DatabaseBackup,
+  QrCode
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 
@@ -70,12 +76,15 @@ const modules: Module[] = [
     gradient: 'bg-gradient-to-br from-orange-500/10 to-red-500/10',
     images: [
       { src: '/images/projects/1/shots/clients.png', label: 'Client Directory' },
-      { src: '/images/projects/1/shots/client-new.png', label: 'Create New Client' }
+      { src: '/images/projects/1/shots/client-new.png', label: 'Create New Client' },
+      { src: '/images/projects/1/shots/client-detail.png', label: 'Client Profile' },
+      { src: '/images/projects/1/shots/clients-analytics.png', label: 'Client Analytics' }
     ],
     features: [
       { icon: Users, title: 'Client Directory', description: 'Centralized client information hub' },
-      { icon: BarChart3, title: 'Client Analytics', description: 'Deep insights into client behavior' },
-      { icon: CheckCircle2, title: 'Quick Actions', description: 'Streamlined client operations' }
+      { icon: BarChart3, title: 'Client Analytics', description: 'Acquisition trends, job categories and top workplaces' },
+      { icon: Shield, title: 'Validated Identity Fields', description: '8-digit CIN and 10-digit worker number checked on entry' },
+      { icon: CheckCircle2, title: 'Quick Actions', description: 'Open a profile or start a cession straight from the card' }
     ],
     stats: [
       { label: 'Client records', value: 'Searchable' },
@@ -91,7 +100,8 @@ const modules: Module[] = [
     gradient: 'bg-gradient-to-br from-green-500/10 to-emerald-500/10',
     images: [
       { src: '/images/projects/1/shots/payments.png', label: 'Payment Ledger' },
-      { src: '/images/projects/1/shots/payments-analytics.png', label: 'Collection Trends' }
+      { src: '/images/projects/1/shots/payments-analytics.png', label: 'Collection Trends' },
+      { src: '/images/projects/1/shots/dashboard-payments-analysis.png', label: 'Dashboard — Payments Analysis' }
     ],
     features: [
       { icon: DollarSign, title: 'Payment Ledger', description: 'Every payment recorded against a cession' },
@@ -112,12 +122,14 @@ const modules: Module[] = [
     gradient: 'bg-gradient-to-br from-pink-500/10 to-rose-500/10',
     images: [
       { src: '/images/projects/1/shots/cessions.png', label: 'Cession List' },
-      { src: '/images/projects/1/shots/cession-detail.png', label: 'Cession Detail' }
+      { src: '/images/projects/1/shots/cession-detail.png', label: 'Cession Detail' },
+      { src: '/images/projects/1/shots/cession-payments.png', label: 'Payment History & Add Payment' },
+      { src: '/images/projects/1/shots/cession-new.png', label: 'Three-Step Cession Wizard' }
     ],
     features: [
-      { icon: FileText, title: 'Digital Contracts', description: 'Paperless contract management' },
-      { icon: CheckCircle2, title: 'Auto Workflows', description: 'Automated approval processes' },
-      { icon: Shield, title: 'Legal Compliance', description: 'Built-in compliance checking' }
+      { icon: FileText, title: 'Three-Step Wizard', description: 'Select a client, fill the cession, review and submit' },
+      { icon: CheckCircle2, title: 'Progress & Payoff', description: 'Amount paid, remaining balance and projected payoff date' },
+      { icon: DollarSign, title: 'Inline Payments', description: 'Record a payment from the cession page itself' }
     ],
     stats: [
       { label: 'Lifecycle', value: 'Tracked' },
@@ -132,10 +144,13 @@ const modules: Module[] = [
     color: 'from-teal-500 to-cyan-500',
     gradient: 'bg-gradient-to-br from-teal-500/10 to-cyan-500/10',
     images: [
-      { src: '/images/projects/1/shots/mobile.png', label: 'Mobile Sync Vault' }
+      { src: '/images/projects/1/shots/mobile.png', label: 'Mobile Sync Vault' },
+      { src: '/images/projects/1/shots/qr-handoff.png', label: 'QR Handoff with PIN' },
+      { src: '/images/projects/1/shots/mobile-web.png', label: 'Mobile Web App — no install' }
     ],
     features: [
-      { icon: Smartphone, title: 'QR Handoff', description: 'Phone scans a code and pulls a fresh copy' },
+      { icon: QrCode, title: 'QR Instant Web Launch', description: 'The phone camera opens the mobile app in the browser — nothing to install' },
+      { icon: Smartphone, title: 'PIN-Protected Handoff', description: 'The PIN stays off the QR code and expires after five minutes' },
       { icon: Globe, title: 'Scheduled Exports', description: 'JSON snapshots written on a schedule' },
       { icon: Zap, title: 'No Internet Needed', description: 'Transfer happens over local Wi-Fi' }
     ],
@@ -152,12 +167,13 @@ const modules: Module[] = [
     color: 'from-indigo-500 to-purple-500',
     gradient: 'bg-gradient-to-br from-indigo-500/10 to-purple-500/10',
     images: [
-      { src: '/images/projects/1/shots/settings.png', label: 'System Settings' }
+      { src: '/images/projects/1/shots/settings.png', label: 'System Settings' },
+      { src: '/images/projects/1/shots/backup-vault.png', label: 'Backup Vault' }
     ],
     features: [
-      { icon: Settings, title: 'System Config', description: 'Granular control over all settings' },
+      { icon: Settings, title: 'System Config', description: 'Language, appearance, data correction and updates' },
       { icon: Globe, title: 'Multi-Language', description: 'French, English and Arabic interface' },
-      { icon: Shield, title: 'Backups', description: 'Full database export for disaster recovery' }
+      { icon: DatabaseBackup, title: 'Backup Vault', description: 'Weekly scheduled backups, cloud upload and one-click restore' }
     ]
   },
   {
@@ -169,12 +185,14 @@ const modules: Module[] = [
     gradient: 'bg-gradient-to-br from-amber-500/10 to-orange-500/10',
     images: [
       { src: '/images/projects/1/shots/inventory.png', label: 'Inventory Grid' },
-      { src: '/images/projects/1/shots/selling.png', label: 'Selling Surface' }
+      { src: '/images/projects/1/shots/selling.png', label: 'Selling Surface' },
+      { src: '/images/projects/1/shots/sales-invoices.png', label: 'Sales Invoices' }
     ],
     features: [
       { icon: Package, title: 'Stock States', description: 'In stock, low stock and out of stock at a glance' },
       { icon: DollarSign, title: 'Margin Per Product', description: 'Cost, selling price and margin together' },
-      { icon: Zap, title: 'Quick Sell', description: 'Sell or restock without leaving the grid' }
+      { icon: Zap, title: 'Quick Sell', description: 'Sell or restock without leaving the grid' },
+      { icon: Receipt, title: 'Invoicing', description: 'Sales and purchase invoices with revenue and profit per invoice' }
     ],
     stats: [
       { label: 'Stock tracking', value: 'Per product' },
@@ -199,6 +217,59 @@ const modules: Module[] = [
     stats: [
       { label: 'Output', value: 'CSV + print' },
       { label: 'Basis', value: 'Per month' }
+    ]
+  },
+  {
+    id: 'legal-documents',
+    title: 'Legal Documents',
+    subtitle: 'The Arabic salary-assignment form, filled from the cession record',
+    icon: Scale,
+    color: 'from-rose-500 to-pink-600',
+    gradient: 'bg-gradient-to-br from-rose-500/10 to-pink-600/10',
+    images: [
+      { src: '/images/projects/1/shots/salary-assignment.png', label: 'Salary Assignment Form (RTL)' }
+    ],
+    features: [
+      { icon: Scale, title: 'Court Register Fields', description: 'Court, book, page and date of the assignment' },
+      { icon: FileText, title: 'Right-to-Left Layout', description: 'Native Arabic form, printed as an official PDF' },
+      { icon: CheckCircle2, title: 'Pre-filled', description: 'Supplier and client sections come from the database' }
+    ]
+  },
+  {
+    id: 'workplaces',
+    title: 'Workplaces & Jobs',
+    subtitle: 'Employers and job titles behind every client file',
+    icon: Building2,
+    color: 'from-yellow-600 to-amber-700',
+    gradient: 'bg-gradient-to-br from-yellow-600/10 to-amber-700/10',
+    images: [
+      { src: '/images/projects/1/shots/workplaces.png', label: 'Workplace Directory' },
+      { src: '/images/projects/1/shots/workplaces-analytics.png', label: 'Workplace Leaderboard' }
+    ],
+    features: [
+      { icon: Building2, title: 'Workplace Tree', description: 'Each workplace expands into its job positions' },
+      { icon: BarChart3, title: 'Leaderboard', description: 'Clients per workplace, diversity and efficiency scores' },
+      { icon: Users, title: 'Coverage', description: 'Flags workplaces that have no jobs yet' }
+    ],
+    stats: [
+      { label: 'Workplaces', value: '12' },
+      { label: 'Job positions', value: '35' }
+    ]
+  },
+  {
+    id: 'activity-logs',
+    title: 'Activity Logs',
+    subtitle: 'Who did what, and when',
+    icon: History,
+    color: 'from-gray-500 to-zinc-700',
+    gradient: 'bg-gradient-to-br from-gray-500/10 to-zinc-700/10',
+    images: [
+      { src: '/images/projects/1/shots/logs.png', label: 'Activity Log' }
+    ],
+    features: [
+      { icon: History, title: 'Audit Trail', description: 'Sign-ins and changes to clients, cessions, payments and stock' },
+      { icon: BarChart3, title: 'Per-Type Counters', description: 'Client, payment, stock and system events counted separately' },
+      { icon: CheckCircle2, title: 'Filters', description: 'Filter by event type or search the full history' }
     ]
   }
 ]
@@ -226,7 +297,8 @@ export default function CessionPremiumShowcase() {
           </h2>
           <p className="text-xl text-[var(--color-text-secondary)] max-w-3xl mx-auto leading-relaxed">
             Screenshots of the running application, module by module: sign-in, clients, payments,
-            cessions, inventory, bank reports, mobile handoff and configuration.
+            cessions, inventory and invoicing, bank reports, legal documents, workplaces, activity logs,
+            the mobile web app and configuration. Client names are shown; ID and worker numbers are masked.
           </p>
         </motion.div>
 

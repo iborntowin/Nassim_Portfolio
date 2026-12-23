@@ -877,14 +877,34 @@ const projectsData: DetailedProject[] = [
         caption: 'Cession detail — amount repaid, months remaining and the projected payoff date'
       },
       {
+        src: '/images/projects/1/shots/cession-payments.png',
+        alt: 'Cession payment history with total paid, remaining balance, progress and an add-payment form',
+        caption: 'Payments recorded straight from the cession — total paid, remaining balance and progress'
+      },
+      {
+        src: '/images/projects/1/shots/cession-new.png',
+        alt: 'Three-step cession wizard: select client, cession details, review and submit',
+        caption: 'New cession wizard — pick the client, fill the details, review before submitting'
+      },
+      {
         src: '/images/projects/1/shots/clients.png',
         alt: 'Client directory with search, cession counts and workplace',
-        caption: 'Clients — every profile with its cession count, workplace and bank agency'
+        caption: 'Clients — every profile with its cession count and workplace; ID and worker numbers masked'
       },
       {
         src: '/images/projects/1/shots/client-new.png',
         alt: 'New client form with CIN, worker number, workplace and job fields',
         caption: 'Client creation with 8-digit CIN and 10-digit worker-number validation'
+      },
+      {
+        src: '/images/projects/1/shots/client-detail.png',
+        alt: 'Client profile with personal and work information, cessions and analytics tabs, identity numbers masked',
+        caption: 'Client profile — personal and work details, cessions and per-client analytics (ID numbers masked)'
+      },
+      {
+        src: '/images/projects/1/shots/clients-analytics.png',
+        alt: 'Client analytics with totals, acquisition trend chart, job categories and top workplaces',
+        caption: 'Client analytics — acquisition by month, job categories and the most represented workplaces'
       },
       {
         src: '/images/projects/1/shots/payments.png',
@@ -907,9 +927,34 @@ const projectsData: DetailedProject[] = [
         caption: 'Selling — the sellable subset of inventory, with quick-sell and invoicing'
       },
       {
+        src: '/images/projects/1/shots/sales-invoices.png',
+        alt: 'Sales invoices list with revenue, profit, status and print actions',
+        caption: 'Sales invoices — revenue and profit per invoice, with print and PDF actions'
+      },
+      {
         src: '/images/projects/1/shots/reports.png',
         alt: 'Monthly nominal list of salary cessions with totals per client and bank agency',
         caption: 'Nominal report — the monthly salary-cession list sent to the banks, exportable to CSV'
+      },
+      {
+        src: '/images/projects/1/shots/salary-assignment.png',
+        alt: 'Arabic right-to-left salary assignment legal form with court register, supplier and client sections',
+        caption: 'Salary-assignment form — the Arabic legal document, right-to-left, filled from the cession'
+      },
+      {
+        src: '/images/projects/1/shots/workplaces.png',
+        alt: 'Workplace directory, each workplace expanding into its job positions',
+        caption: 'Workplaces — every employer and its job positions'
+      },
+      {
+        src: '/images/projects/1/shots/workplaces-analytics.png',
+        alt: 'Workplace analytics with totals, most popular workplace and a performance leaderboard',
+        caption: 'Workplace analytics — clients per employer and a performance leaderboard'
+      },
+      {
+        src: '/images/projects/1/shots/logs.png',
+        alt: 'Activity log with per-type counters, filters and a timeline of events',
+        caption: 'Activity log — sign-ins and changes, counted and filterable by type'
       },
       {
         src: '/images/projects/1/shots/mobile.png',
@@ -917,9 +962,24 @@ const projectsData: DetailedProject[] = [
         caption: 'Mobile sync vault — JSON snapshots handed to the phone over local Wi-Fi, no internet needed'
       },
       {
+        src: '/images/projects/1/shots/qr-handoff.png',
+        alt: 'QR handoff card showing a QR code, a six-digit PIN and an expiry countdown',
+        caption: 'QR handoff — the phone scans the code, the agent types the PIN, data moves over local Wi-Fi'
+      },
+      {
+        src: '/images/projects/1/shots/mobile-web.png',
+        alt: 'Three phone screens of the mobile web app: dashboard, clients and cessions',
+        caption: 'Mobile web app — opens from the QR code in the phone browser, no install, works offline'
+      },
+      {
         src: '/images/projects/1/shots/settings.png',
         alt: 'Settings page with language, appearance, mobile sync vault and database backup options',
         caption: 'Settings — language, appearance, mobile sync and full database backups'
+      },
+      {
+        src: '/images/projects/1/shots/backup-vault.png',
+        alt: 'Backup vault with backup counts, cloud upload, local import and a weekly backup schedule',
+        caption: 'Backup vault — weekly scheduled backups, cloud upload and restore from a .sql file'
       },
       {
         src: '/images/projects/1/shots/login.png',

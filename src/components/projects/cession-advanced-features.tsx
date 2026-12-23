@@ -37,12 +37,12 @@ const advancedFeatures: AdvancedFeature[] = [
   },
   {
     id: 'mobile-sync',
-    title: 'Mobile Sync Vault',
-    description: 'Snapshots the database as JSON and hands it to the phone over local Wi-Fi — no internet needed',
-    image: '/images/projects/1/shots/mobile.png',
+    title: 'QR Instant Web Launch',
+    description: 'Scan the desktop QR code and the mobile app opens in the phone browser — no install. Data arrives over local Wi-Fi after a PIN check',
+    image: '/images/projects/1/shots/mobile-web.png',
     icon: Smartphone,
     color: 'from-blue-500 to-cyan-500',
-    highlights: ['QR handoff', 'Scheduled exports', 'Versioned snapshots', 'Works offline']
+    highlights: ['No-install PWA', 'PIN kept off the QR', 'Scheduled JSON exports', 'Works offline']
   },
   {
     id: 'inventory',
