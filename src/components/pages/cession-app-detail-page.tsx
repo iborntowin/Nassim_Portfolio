@@ -14,6 +14,7 @@ import CessionAdvancedFeatures from '@/components/projects/cession-advanced-feat
 import CessionPremiumShowcase from '@/components/projects/cession-premium-showcase'
 import CessionKeyboardShortcuts from '@/components/projects/cession-keyboard-shortcuts'
 import LazyImageGallery from '@/components/ui/lazy-image-gallery'
+import CessionPromoVideo from '@/components/projects/cession-promo-video'
 
 interface CessionAppDetailPageProps {
   project: DetailedProject
@@ -180,6 +181,9 @@ export default function CessionAppDetailPage({ project }: CessionAppDetailPagePr
             </div>
           </div>
         </section>
+
+        {/* Promo film */}
+        <CessionPromoVideo />
 
         {/* Architecture Overview */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[var(--color-secondary-background)]">
