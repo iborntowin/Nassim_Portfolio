@@ -9,7 +9,7 @@ import {
   Shield, Network, Cloud, Server,
   Bot, Cpu, Layers, Activity,
   Database, HardDrive, BarChart3, Flame,
-  Terminal, GitBranch, Wifi, Lock
+  Terminal, GitBranch, Wifi, Lock, Trophy
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -168,6 +168,14 @@ export default function OpenStackDetailPage({ project }: OpenStackDetailPageProp
                   </Badge>
                 </div>
 
+                <a
+                  href="#award"
+                  className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-sm font-semibold text-amber-300 transition-colors hover:bg-amber-400/20"
+                >
+                  <Trophy className="h-4 w-4" />
+                  First Prize · ESPRIT Bal des Projets 2026
+                </a>
+
                 <h1 className="text-4xl lg:text-5xl font-bold text-[var(--color-text-primary)] mb-6 leading-tight">
                   {project.name}
                 </h1>
@@ -236,6 +244,46 @@ export default function OpenStackDetailPage({ project }: OpenStackDetailPageProp
                 </div>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* ─── Award ─── */}
+        <section id="award" className="scroll-mt-24 py-16 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative mx-auto w-full max-w-xs overflow-hidden rounded-2xl ring-1 ring-amber-400/30 shadow-2xl"
+            >
+              <Image
+                src="/images/projects/openstack/award-bal-des-projets-2026.webp"
+                alt="Nassim Maaoui holding the First Prize certificate in front of the Bal des Projets 2026 stage at ESPRIT"
+                width={960}
+                height={1280}
+                sizes="(max-width: 768px) 80vw, 320px"
+                className="h-auto w-full"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-amber-300">
+                <Trophy className="h-4 w-4" />
+                Award · 9 June 2026
+              </div>
+              <h2 className="text-3xl font-bold text-[var(--color-text-primary)] mb-4">
+                First Prize, Cloud Integration Project
+              </h2>
+              <p className="text-[var(--color-text-secondary)] leading-relaxed">
+                This private cloud won first prize in the Cloud Integration Project category at the
+                13th Bal des Projets, ESPRIT&apos;s yearly showcase of student engineering projects.
+              </p>
+            </motion.div>
           </div>
         </section>
 

@@ -367,6 +367,36 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </Card>
           )}
 
+          {/* Videos: short muted clips of the hardware working */}
+          {project.videos && project.videos.length > 0 && (
+            <section className="mb-16" aria-label="Project videos">
+              <h2 className="text-3xl font-bold text-[var(--color-text-primary)] mb-8 text-center">
+                On video
+              </h2>
+              <div className="flex flex-wrap justify-center gap-6">
+                {project.videos.map((video) => (
+                  <figure key={video.src} className="w-full max-w-sm">
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      width={video.width}
+                      height={video.height}
+                      controls
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      className="h-auto w-full rounded-xl border border-[var(--color-border)] bg-black"
+                    />
+                    <figcaption className="mt-3 text-center text-sm text-[var(--color-text-secondary)]">
+                      {video.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Project Images Gallery - Lazy Loaded */}
           {project.images.length > 1 && (
             <Suspense fallback={

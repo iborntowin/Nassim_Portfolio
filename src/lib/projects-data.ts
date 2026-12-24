@@ -19,6 +19,15 @@ export interface ProjectImage {
   wide?: boolean
 }
 
+export interface ProjectVideo {
+  src: string
+  poster: string
+  caption: string
+  /** Intrinsic size, so the player reserves the right space before it loads. */
+  width: number
+  height: number
+}
+
 export interface WorkflowStep {
   title: string
   description: string
@@ -39,6 +48,8 @@ export interface DetailedProject {
   liveUrl?: string
   featured?: boolean
   images: ProjectImage[]
+  /** Short muted clips shown above the gallery on the generic detail page. */
+  videos?: ProjectVideo[]
   workflow: WorkflowStep[]
   challenges: string[]
   solutions: string[]
@@ -416,7 +427,8 @@ const projectsData: DetailedProject[] = [
       { src: '/images/projects/openstack/telegram/main-menu.PNG', alt: 'Telegram bot main menu', caption: 'Control menu for the whole cloud, from a phone' },
       { src: '/images/projects/openstack/telegram/list-instances.PNG', alt: 'Instance listing', caption: 'Live instance listing directly in Telegram' },
       { src: '/images/projects/openstack/telegram/add_worker-final.PNG', alt: 'Worker node added', caption: 'Worker node added to a running Kubernetes cluster' },
-      { src: '/images/projects/openstack/telegram/graphana_bot.PNG', alt: 'Grafana alert bot', caption: 'Node health alerts streamed to Telegram' }
+      { src: '/images/projects/openstack/telegram/graphana_bot.PNG', alt: 'Grafana alert bot', caption: 'Node health alerts streamed to Telegram' },
+      { src: '/images/projects/openstack/award-bal-des-projets-2026.webp', alt: 'Nassim Maaoui holding the First Prize certificate at ESPRIT Bal des Projets 2026', caption: 'First Prize, Cloud Integration Project, ESPRIT Bal des Projets 2026' }
     ],
     workflow: [
       {
@@ -488,6 +500,7 @@ const projectsData: DetailedProject[] = [
       'Alert rules grouped by severity with webhook routing into the right chat'
     ],
     impact: [
+      'First Prize, Cloud Integration Project, at ESPRIT Bal des Projets 2026 (13th edition)',
       'Full OpenStack cloud deployed and validated from bare metal',
       'Every node reproducible from Ansible playbooks instead of manual setup',
       'Kubernetes cluster and worker scaling driven from a phone',
@@ -1056,6 +1069,220 @@ const projectsData: DetailedProject[] = [
     role: 'Full-stack developer'
   },
   {
+    id: '13',
+    name: 'Nanosatellite LoRaWAN Communication Board — 1U CubeSat',
+    description:
+      'My B.Sc. end-of-study internship (Tech4IoT, Feb – Jun 2024): I designed, built and validated the LoRaWAN communication board of a 1U CubeSat, from the KiCad layout to RF tests, raising transmission performance by 40% and cutting power draw by 30% with an optimised STM32 sleep mode.',
+    longDescription:
+      'The end-of-study project of my B.Sc. in Computer Systems Engineering at the Faculté des Sciences de Bizerte, carried out as an embedded-systems internship at Tech4IoT in Ariana. The goal was the communication link of a 1U nanosatellite: a board that fits the CubeSat stack, carries a LoRaWAN radio and survives on the power budget of a 10 cm cube. I drew the board in KiCad to the CubeSat outline with its stacking header, milled and assembled the prototypes, and mounted an SX1302 LoRaWAN gateway module (with GNSS) on it. On the software side I adapted the SX1302 packet forwarder so every received frame is also stored locally, and built a small ground-station web app that shows the received data and sends e-mail alerts. Low-power work on the STM32 node, with an optimised sleep mode, cut consumption by 30%, and the whole path was validated on the bench: board bring-up, communication tests and RF measurements, benchmarked rather than taken from datasheets.',
+    category: 'Embedded',
+    techStack: [
+      { name: 'STM32', color: 'text-blue-400 bg-blue-400/10' },
+      { name: 'C/C++', color: 'text-sky-400 bg-sky-400/10' },
+      { name: 'LoRaWAN', color: 'text-green-400 bg-green-400/10' },
+      { name: 'SX1302', color: 'text-emerald-400 bg-emerald-400/10' },
+      { name: 'KiCad', color: 'text-indigo-400 bg-indigo-400/10' },
+      { name: 'Raspberry Pi', color: 'text-pink-400 bg-pink-400/10' },
+      { name: 'Node.js', color: 'text-lime-400 bg-lime-400/10' },
+      { name: 'React', color: 'text-cyan-400 bg-cyan-400/10' },
+      { name: 'MySQL', color: 'text-orange-400 bg-orange-400/10' }
+    ],
+    stats: { stars: 0, forks: 0, commits: 0 },
+    githubUrl: 'https://github.com/iborntowin/Esat-Pcb-KiCad',
+    featured: true,
+    images: [
+      { src: '/images/projects/nanosatellite/hero.webp', alt: 'Assembled 1U CubeSat with its transparent side panels', caption: 'The assembled 1U CubeSat' },
+      { src: '/images/projects/nanosatellite/kicad-3d.webp', alt: 'KiCad 3D view of the communication board', caption: 'The board in KiCad, drawn to the CubeSat outline with its stacking header' },
+      { src: '/images/projects/nanosatellite/pcb-milled.webp', alt: 'Bare milled copper prototype board', caption: 'First milled prototype, before assembly' },
+      { src: '/images/projects/nanosatellite/pcb-headers.webp', alt: 'Stacking header soldered on the prototype', caption: 'Stacking header soldered for the CubeSat bus' },
+      { src: '/images/projects/nanosatellite/gateway-hat-on-pcb.webp', alt: 'SX1302 LoRaWAN gateway module mounted on the custom board', caption: 'SX1302 LoRaWAN gateway module with GNSS, mounted on the custom board' },
+      { src: '/images/projects/nanosatellite/board-antenna-top.webp', alt: 'Communication board with its antenna, seen from above', caption: 'Board with its antenna fitted' },
+      { src: '/images/projects/nanosatellite/stack-antenna.webp', alt: 'Close-up of the board stack and SMA antenna connector', caption: 'Board stack and SMA antenna connector' },
+      { src: '/images/projects/nanosatellite/node-and-gateway-test.webp', alt: 'Node and gateway on the bench during a link test', caption: 'Node and gateway on the bench during a link test' },
+      { src: '/images/projects/nanosatellite/cubesat-assembled.webp', alt: 'CubeSat with the communication board integrated', caption: 'Communication board integrated into the cube' },
+      { src: '/images/projects/nanosatellite/cubesat-stand.webp', alt: 'The CubeSat on its display stand', caption: 'The CubeSat on its stand' }
+    ],
+    videos: [
+      { src: '/videos/nanosatellite/cubesat.mp4', poster: '/videos/nanosatellite/poster.webp', caption: 'The assembled CubeSat', width: 720, height: 1280 }
+    ],
+    workflow: [
+      {
+        title: 'Requirements and link budget',
+        description: 'Started from what a 10 cm cube in orbit can afford',
+        icon: '🛰️',
+        details: [
+          'Power, mass and volume limits of a 1U CubeSat',
+          'LoRaWAN chosen for long range at very low power',
+          'Link budget worked out for a 500 km orbit',
+          'Board outline and stacking header fixed by the CubeSat standard'
+        ]
+      },
+      {
+        title: 'Board design in KiCad',
+        description: 'Schematic and layout drawn to the CubeSat form factor',
+        icon: '📐',
+        details: [
+          'Custom footprints and symbol library for the parts',
+          'Layout to the CubeSat outline, mounting holes and stacking header',
+          'RF path kept short to the SMA antenna connectors',
+          'Gerbers and drill files generated for fabrication'
+        ]
+      },
+      {
+        title: 'Prototype and bring-up',
+        description: 'Milled, assembled and powered up board by board',
+        icon: '🔧',
+        details: [
+          'Milled copper prototypes, then soldered headers and connectors',
+          'SX1302 LoRaWAN gateway module with GNSS mounted on the board',
+          'Power rails and interfaces checked before the radio was enabled',
+          'Integrated into the 1U frame with the rest of the stack'
+        ]
+      },
+      {
+        title: 'Firmware and low power',
+        description: 'Made every milliwatt count on the STM32 node',
+        icon: '🔋',
+        details: [
+          'STM32 firmware in C for the LoRaWAN node',
+          'Optimised sleep mode between transmissions: 30% lower consumption',
+          'SX1302 packet forwarder adapted to store every received frame locally',
+          'Duty cycle tuned against the power budget'
+        ]
+      },
+      {
+        title: 'Ground station and validation',
+        description: 'Measured the link instead of trusting the datasheet',
+        icon: '📡',
+        details: [
+          'Ground-station web app: React front end, Node.js/Express API, MySQL',
+          'E-mail alerts on received data with Nodemailer',
+          'Communication tests and RF validation on the bench',
+          'Throughput and power benchmarked: +40% transmission performance'
+        ]
+      }
+    ],
+    challenges: [
+      'Fitting a radio board into the tight volume and power budget of a 1U CubeSat',
+      'Getting reliable long-range transmission out of a low-power LoRaWAN link',
+      'Keeping a microcontroller node alive on very little energy',
+      'Validating RF behaviour without relying on nominal component figures'
+    ],
+    solutions: [
+      'Board drawn in KiCad directly to the CubeSat outline and stacking header',
+      'RF path and antenna placement reworked until the link improved by 40%',
+      'Optimised STM32 sleep mode between transmissions, saving 30% of the power',
+      'Bench measurements of throughput and consumption at every revision'
+    ],
+    impact: [
+      '+40% transmission performance on the LoRaWAN link',
+      '30% lower power consumption with the optimised STM32 sleep mode',
+      'Board designed, fabricated, brought up and RF-validated end to end',
+      'Ground station that stores and displays every received frame'
+    ],
+    keyFeatures: [
+      'Custom KiCad board in the 1U CubeSat form factor',
+      'SX1302 LoRaWAN gateway module with GNSS',
+      'STM32 low-power node firmware',
+      'Packet forwarder that keeps a local copy of every frame',
+      'Ground-station web app with e-mail alerts',
+      'Bench-validated RF link and power budget'
+    ],
+    architecture:
+      'A 1U CubeSat stack with a custom KiCad communication board carrying an SX1302 LoRaWAN gateway module and GNSS. An STM32 node sends over LoRaWAN; the gateway runs a modified SX1302 packet forwarder that also stores each frame locally, and a ground-station web app (React, Node.js/Express, MySQL) displays the data and sends e-mail alerts.',
+    timeline: 'Feb – Jun 2024',
+    teamSize: 'End-of-study internship (B.Sc.), Tech4IoT',
+    role: 'Embedded systems engineer intern'
+  },
+  {
+    id: '15',
+    name: 'PCB Solder Defect Detection — Computer Vision on a Production Line',
+    description:
+      'An object-detection model that finds solder defects on PCB pads, black spots and contamination, and marks each one with a box and a confidence score, running on an inspection station next to an SMT assembly line.',
+    longDescription:
+      'Visual inspection of solder joints is slow and tiring when it is done by eye. This project trained an object-detection model to do the first pass: a camera above the board feeds images to the model, which marks each defect it finds on the solder pads with a bounding box, a class and a confidence score. The two defect classes were black spots on the solder ("tache noire") and contamination ("microbe"). The model ran on an inspection station set up beside an SMT assembly line, with the board under a camera stand and the detections shown live on screen. Most of the work was in the data: capturing real boards from the line, labelling small defects precisely and checking the model on boards it had never seen.',
+    category: 'AI/ML',
+    techStack: [
+      { name: 'Python', color: 'text-yellow-400 bg-yellow-400/10' },
+      { name: 'YOLOv8', color: 'text-purple-400 bg-purple-400/10' },
+      { name: 'OpenCV', color: 'text-green-400 bg-green-400/10' },
+      { name: 'Roboflow', color: 'text-pink-400 bg-pink-400/10' },
+      { name: 'Google Colab', color: 'text-orange-400 bg-orange-400/10' }
+    ],
+    stats: { stars: 0, forks: 0, commits: 0 },
+    images: [
+      { src: '/images/projects/pcb-defect-detection/hero.webp', alt: 'Black spot defect detected on a solder pad with a confidence score', caption: 'A black-spot defect detected on a solder pad' },
+      { src: '/images/projects/pcb-defect-detection/black-spot-detection.webp', alt: 'Second black spot detection on the same pad row', caption: 'Black spot found on the same connector row, confidence 0.44' },
+      { src: '/images/projects/pcb-defect-detection/microbe-detection.webp', alt: 'Contamination defect detected on a solder pad', caption: 'Contamination ("microbe") detected between pads' },
+      { src: '/images/projects/pcb-defect-detection/pad-row-detection.webp', alt: 'Detection on a row of fine-pitch pads', caption: 'Detection on a row of fine-pitch pads' },
+      { src: '/images/projects/pcb-defect-detection/inspection-station.webp', alt: 'Laptop showing live detection next to the board under test', caption: 'Live detections on the laptop, board under test beside it' },
+      { src: '/images/projects/pcb-defect-detection/station-overview.webp', alt: 'Inspection station with camera stand, monitor and laptop', caption: 'The inspection station: camera stand, monitor and laptop' },
+      { src: '/images/projects/pcb-defect-detection/smt-line.webp', alt: 'SMT assembly line machines in the factory', caption: 'The SMT assembly line the station sat beside' }
+    ],
+    workflow: [
+      {
+        title: 'Data from the line',
+        description: 'Real boards, real defects, real lighting',
+        icon: '📷',
+        details: [
+          'Images of solder pads captured under the inspection camera',
+          'Small defects labelled with tight bounding boxes',
+          'Two classes: black spot ("tache noire") and contamination ("microbe")',
+          'Augmentation for lighting, angle and focus changes'
+        ]
+      },
+      {
+        title: 'Training',
+        description: 'An object detector, not just a classifier',
+        icon: '🧠',
+        details: [
+          'YOLO-family detector trained from pre-trained weights',
+          'Training and validation runs on a GPU in Colab',
+          'Confusion matrix and per-class results reviewed after each run',
+          'Confidence threshold chosen so real defects are not missed'
+        ]
+      },
+      {
+        title: 'Inspection station',
+        description: 'Running next to the line instead of in a notebook',
+        icon: '🏭',
+        details: [
+          'Camera stand above the board under test',
+          'OpenCV capture feeding the model frame by frame',
+          'Boxes, class and confidence drawn live on screen',
+          'Tested on boards the model had never seen'
+        ]
+      }
+    ],
+    challenges: [
+      'Defects that cover only a few pixels of a fine-pitch pad',
+      'Reflective solder that changes appearance with every angle of light',
+      'Few examples of each defect, since good boards are the norm',
+      'Telling a real defect from dust or a reflection'
+    ],
+    solutions: [
+      'Close-up captures and tight labels on the defect itself',
+      'Augmentation for lighting and angle, plus a fixed camera stand',
+      'Pre-trained weights instead of training from scratch',
+      'Per-class review and a tuned confidence threshold'
+    ],
+    impact: [
+      'Defects marked automatically with a box, class and confidence',
+      'Working inspection station beside a real SMT line',
+      'A first automated pass before the operator looks at a board'
+    ],
+    keyFeatures: [
+      'Object detection of solder defects',
+      'Two defect classes: black spot and contamination',
+      'Live inference from a camera feed',
+      'Bounding box and confidence on every detection',
+      'Inspection station beside the production line'
+    ],
+    timeline: '2024',
+    teamSize: 'Team project',
+    role: 'Machine learning engineer'
+  },
+  {
     id: '3',
     name: 'Board-AI — PCB Component Detection',
     description:
@@ -1140,6 +1367,93 @@ const projectsData: DetailedProject[] = [
     timeline: '2024',
     teamSize: 'Academic project',
     role: 'Machine learning engineer'
+  },
+  {
+    id: '14',
+    name: 'NeuroVigil — EEG-Based Driver Fatigue Detection',
+    description:
+      'An EEG system that watches the brain activity of truck drivers in real time and raises an alert at signs of drowsiness, distraction or cognitive impairment, before fatigue causes an accident.',
+    longDescription:
+      'NeuroVigil is an EEG-based system designed to monitor the brain activity of truck drivers in real time, to keep them safe and prevent accidents caused by fatigue. By analysing EEG signals it looks for signs of drowsiness, distraction or cognitive impairment and alerts the driver, and the fleet manager, when intervention is needed. We built it as our end-of-year project (PFA) at the Faculté des Sciences de Bizerte: electrodes on the forehead pick up signals of a few microvolts, a battery-powered analogue front end on breadboards amplifies and filters them, and the conditioned signal is digitised and plotted live on a laptop, where it is analysed for the patterns of fatigue. The demo ran live on a volunteer wearing the electrodes.',
+    category: 'Embedded',
+    techStack: [
+      { name: 'EEG', color: 'text-purple-400 bg-purple-400/10' },
+      { name: 'Analogue electronics', color: 'text-amber-400 bg-amber-400/10' },
+      { name: 'Op-amps & filters', color: 'text-orange-400 bg-orange-400/10' },
+      { name: 'Signal processing', color: 'text-cyan-400 bg-cyan-400/10' }
+    ],
+    stats: { stars: 0, forks: 0, commits: 0 },
+    images: [
+      { src: '/images/projects/neurovigil/hero.webp', alt: 'Laptop plotting the live EEG signal during the demo', caption: 'The live EEG signal on the laptop during the demo' },
+      { src: '/images/projects/neurovigil/live-demo.webp', alt: 'Volunteer wearing the electrodes while the signal is plotted', caption: 'Live demo: a volunteer wears the electrodes while the signal is plotted' },
+      { src: '/images/projects/neurovigil/front-end-breadboard.webp', alt: 'Analogue front end built on breadboards', caption: 'The analogue front end on breadboards' },
+      { src: '/images/projects/neurovigil/filter-stage.webp', alt: 'Amplifier and filter stage on a breadboard', caption: 'Amplification and filter stages' },
+      { src: '/images/projects/neurovigil/full-circuit.webp', alt: 'Complete acquisition circuit with its battery supply', caption: 'The complete acquisition circuit, battery-powered' },
+      { src: '/images/projects/neurovigil/full-circuit-2.webp', alt: 'Complete acquisition circuit from another angle', caption: 'The same circuit, wired for the demo' }
+    ],
+    videos: [
+      { src: '/videos/neurovigil/live-demo.mp4', poster: '/videos/neurovigil/poster.webp', caption: 'Live demo: brain activity picked up and plotted in real time', width: 368, height: 640 }
+    ],
+    workflow: [
+      {
+        title: 'Signal acquisition',
+        description: 'Picking up microvolt signals from the scalp',
+        icon: '🧠',
+        details: [
+          'Electrodes held on the forehead with a headband',
+          'Battery supply, which keeps the person isolated from the mains',
+          'Short, tidy leads to limit the noise they pick up'
+        ]
+      },
+      {
+        title: 'Analogue front end',
+        description: 'Amplify the brain signal, reject everything else',
+        icon: '🔌',
+        details: [
+          'High-gain differential amplification of the electrode signal',
+          'Band-pass filtering to the EEG band',
+          'Rejection of mains hum and movement artefacts',
+          'Built and debugged stage by stage on breadboards'
+        ]
+      },
+      {
+        title: 'Analysis and alerting',
+        description: 'From a waveform to a warning',
+        icon: '🚨',
+        details: [
+          'Signal digitised and plotted live on the laptop',
+          'Signal analysed for the patterns of drowsiness and lost attention',
+          'Alert raised for the driver and the fleet manager'
+        ]
+      }
+    ],
+    challenges: [
+      'EEG signals are only a few microvolts, far below the surrounding noise',
+      'Mains hum and muscle movement swamp the signal',
+      'The electronics must be safe for the person wearing the electrodes',
+      'Fatigue has to be read from a noisy, changing signal'
+    ],
+    solutions: [
+      'High-gain differential amplification followed by filtering',
+      'Band-pass and mains rejection stages in the front end',
+      'Battery power, so nothing on the person connects to the mains',
+      'Live plotting to see the effect of each stage while tuning'
+    ],
+    impact: [
+      'Working EEG acquisition chain, shown live on a volunteer',
+      'A proof of concept for fatigue alerts in road transport',
+      'Hands-on work in biomedical analogue electronics and signal processing'
+    ],
+    keyFeatures: [
+      'Real-time EEG monitoring',
+      'Drowsiness, distraction and impairment detection',
+      'Alerts for the driver and the fleet manager',
+      'Battery-powered analogue front end',
+      'Live signal display'
+    ],
+    timeline: '2023',
+    teamSize: 'Team project (PFA, Faculté des Sciences de Bizerte)',
+    role: 'Embedded and signal-acquisition developer'
   },
   {
     id: '1',

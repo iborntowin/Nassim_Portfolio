@@ -131,7 +131,8 @@ export function StatsForChangelog() {
             Neutron with OVS/VXLAN tenant networks, Cinder and Swift storage, Glance and Heat,
             provisioned with role-based Ansible playbooks and monitored with Prometheus, Grafana
             and Alertmanager. A Kubespray Kubernetes cluster runs on top, with a Telegram control
-            plane for instance and cluster management.
+            plane for instance and cluster management. It won first prize in the Cloud Integration
+            Project category at ESPRIT&apos;s Bal des Projets 2026.
           </p>
           <Image
             src="/images/projects/openstack/1770235637771.jpeg"
@@ -166,6 +167,31 @@ export function StatsForChangelog() {
             sizes="(max-width: 1024px) 92vw, 1088px"
             className="h-auto w-full rounded-xl border border-[var(--color-secondary-background)] md:rounded-2xl"
             alt="Ansible Studio editor with playbooks and inventory targets"
+          />
+        </div>
+      ),
+    },
+    {
+      title: "2024 · Nanosatellite",
+      projectId: '13',
+      content: (
+        <div className="flex flex-col">
+          <h2 className="mt-6 text-xl font-bold text-[var(--color-text-primary)] md:text-3xl">
+            A LoRaWAN radio board for a 1U CubeSat
+          </h2>
+          <p className="mb-6 mt-4 text-[var(--color-text-secondary)] leading-relaxed">
+            My B.Sc. end-of-study internship at Tech4IoT: I designed the nanosatellite&apos;s
+            LoRaWAN communication board in KiCad, milled and assembled the prototypes, and took it
+            through bring-up and RF validation. The link gained 40% in transmission performance, and
+            an optimised STM32 sleep mode cut power consumption by 30%.
+          </p>
+          <Image
+            src="/images/projects/nanosatellite/hero.webp"
+            height={800}
+            width={1200}
+            sizes="(max-width: 1024px) 92vw, 1088px"
+            className="h-auto w-full rounded-xl border border-[var(--color-secondary-background)] md:rounded-2xl"
+            alt="The assembled 1U CubeSat with its communication board"
           />
         </div>
       ),
