@@ -28,6 +28,8 @@ const TechnicalPortfolioSection = dynamic(
 
 const DeployMe = dynamic(() => import('@/components/blocks/finale/deploy-me'))
 
+const PersonalFilm = dynamic(() => import('@/components/blocks/about/personal-film'))
+
 const OpenSourcePanel = dynamic(() => import('@/components/blocks/open-source/open-source-panel'))
 
 export const metadata: Metadata = {
@@ -94,6 +96,11 @@ export default function HomePage() {
               ))}
             </dl>
           </section>
+        </Reveal>
+
+        {/* The film */}
+        <Reveal>
+          <PersonalFilm />
         </Reveal>
 
         {/* Projects */}
