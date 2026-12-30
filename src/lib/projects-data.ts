@@ -114,21 +114,27 @@ const projectsData: DetailedProject[] = [
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-24h-heartbeat-uptime.webp',
-        alt: 'Live Grafana dashboard, last 24 hours, 22 December 2026: a fully green website heartbeat, 0 minutes down in 24 hours, 99.98 percent uptime on both probed pages, average response 262 and 276 ms, 0.00 percent server errors and 2 web pods ready',
-        caption: 'Live Grafana, last 24 h: a fully green heartbeat, 0 minutes down, 99.98% uptime on both probed pages and 0.00% server errors. The 7-day figure (98.99%) still carries the 16 Dec overload test and will roll clean as that day leaves the window.',
+        src: '/images/projects/victory-school/grafana-2026-12-30-heartbeat-uptime.webp',
+        alt: 'Live Grafana dashboard, last 24 hours, 30 December 2026: a fully green website heartbeat, 99.99 percent uptime over 7 days, 0 minutes down and 100 percent uptime on both probed pages in 24 hours, average response 493 and 724 ms, and 2 web pods ready',
+        caption: 'Live Grafana, last 24 h, captured on 30 Dec 2026: a fully green heartbeat, 0 minutes down, 100% uptime on both probed pages and 99.99% over 7 days, now that the 16 Dec overload test has left the window. The 5xx panel reads “No data” because no server error was recorded.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-24h-traffic-latency.webp',
-        alt: 'Grafana panels, last 24 hours: Traefik requests per second by status class with no 5xx, error rate, average response time and p50, p95 and p99 response time percentiles',
-        caption: 'Traffic and latency over the same 24 h: no 5xx at all, median and p95 well under a second. The 4xx spikes are client errors on a very small volume. Probe hostnames redacted.',
+        src: '/images/projects/victory-school/grafana-2026-12-30-traffic-latency.webp',
+        alt: 'Grafana panels, last 24 hours, 30 December 2026: Traefik requests per second by status class with no 5xx series, 4xx error rate, average response time and p50, p95 and p99 response time percentiles',
+        caption: 'Traffic and latency over the same 24 h: no 5xx at all, a median near 120 ms and a p95 around 640 ms, slower than the week before and the next thing to tune. The 4xx spikes are client errors on a very small volume.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-24h-autoscaler.webp',
-        alt: 'Grafana autoscaler panels: web pods held at the minimum of 2 under normal traffic, with a ceiling of 8, and CPU and memory per pod far below the 70 and 80 percent targets',
+        src: '/images/projects/victory-school/grafana-2026-12-30-autoscaler.webp',
+        alt: 'Grafana autoscaler panels, 30 December 2026: web pods held at the minimum of 2 under normal traffic, with a ceiling of 8, and CPU and memory per pod far below the 70 and 80 percent targets',
         caption: 'The autoscaler at rest: 2 web pods with room to grow to 8, CPU and memory far below their targets. Two pods are always serving, so a pod can fail or be replaced without a visitor noticing.',
+        wide: true
+      },
+      {
+        src: '/images/projects/victory-school/grafana-2026-12-30-workload-health.webp',
+        alt: 'Grafana workload panels, last 24 hours, 30 December 2026: 2 of 2 web pods ready with none unavailable, no web pod restarts, 2 healthy pods against a disruption budget of 1, the school metrics endpoint up, alerts briefly pending but none firing, and Grafana itself up',
+        caption: 'The workloads over the same 24 h: 2 of 2 web pods ready, no restarts, the disruption budget satisfied and no alert firing. The orange ticks are short-lived cron job pods that briefly match the “pod not ready” rule and clear before its 5-minute threshold.',
         wide: true
       },
       {
@@ -138,14 +144,14 @@ const projectsData: DetailedProject[] = [
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-24h-backups.webp',
-        alt: 'Grafana backup panels: time of the last database, files and binary-log backups, database backup age, hours since each job last succeeded, backup job runs with no failures, weekly repository check and prune, and the off-site copy job paused',
+        src: '/images/projects/victory-school/grafana-2026-12-30-backups.webp',
+        alt: 'Grafana backup panels, 30 December 2026: time of the last database, files and binary-log backups, database backup age of 5.4 hours, hours since each job last succeeded, no failed backup runs, weekly repository check and prune on 27 December, and the off-site copy job paused',
         caption: 'Backups you can see: binary logs every 5 minutes, files every 15, the database nightly, a weekly integrity check and prune, with no failed run. The off-site copy is wired and waits for a second repository. Red timestamps are the panel default colour, not an error.',
         wide: true
       },
       {
-        src: '/images/projects/victory-school/grafana-24h-server-resources.webp',
-        alt: 'Grafana server panels, last 24 hours: low CPU, memory and disk use, load average, network traffic and every Prometheus scrape target up',
+        src: '/images/projects/victory-school/grafana-2026-12-30-server-resources.webp',
+        alt: 'Grafana server panels, last 24 hours, 30 December 2026: CPU mostly under 20 percent, memory near 23 percent, disk near 43 percent, load average, network traffic and every Prometheus scrape target up',
         caption: 'The node itself, last 24 h: plenty of headroom in CPU, memory and disk, and every scrape target up.',
         wide: true
       },
@@ -214,12 +220,12 @@ const projectsData: DetailedProject[] = [
       },
       {
         title: 'Run it',
-        description: 'A quiet week in production after the build-out',
+        description: 'Quiet days in production after the build-out',
         icon: '✅',
         details: [
           'Zero minutes with the site down since 18 Dec 2026, the end of the build-out',
-          '99.94% of public checks answered since then, 99.98% over the last 24 h',
-          '0 server errors (5xx) in the last 24 h, of 18.7k requests; p95 response time 244 ms',
+          '99.98% of public checks answered since then, 100% over the last 24 h (30 Dec 2026)',
+          '0 server errors (5xx) in the last 24 h, of about 12,000 requests; p95 response time about 640 ms',
           'Slow checks on the probe side traced to an hourly cache-drop cron and DNS/TLS lookups, removed and fixed the same day'
         ]
       }
@@ -238,10 +244,10 @@ const projectsData: DetailedProject[] = [
     ],
     impact: [
       'Live at victoryschoolvs.com and in its testing phase, released by a git push with automatic rollback',
-      'Zero minutes down since the build-out ended (18 Dec 2026); 99.98% of checks answered over the last 24 h',
+      'Zero minutes down since the build-out ended (18 Dec 2026); 99.98% of checks answered since, 100% over the last 24 h (30 Dec 2026)',
       'Every outage on the record happened during supervised work: the overload test and the build-out day',
       'Chaos drill passed: every pod killed 6 times under load, the site back 1 s after the traffic stopped, data intact',
-      '0 server errors over the last 24 h, p95 244 ms, backups down to 5-minute binary logs',
+      '0 server errors over the last 24 h, p95 about 640 ms, backups down to 5-minute binary logs',
       'Single node: no high-availability claim is made'
     ],
     keyFeatures: [

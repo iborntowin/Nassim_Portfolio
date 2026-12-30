@@ -29,9 +29,9 @@ export function StatsForChangelog() {
           <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
             {[
               ["0 min", "down since the build-out ended (18 Dec 2026)"],
-              ["99.98%", "of public checks answered, last 24 h"],
+              ["99.98%", "of public checks answered since 18 Dec 2026"],
               ["1 s", "back after every pod was force-deleted 6 times"],
-              ["0", "server errors (5xx) in 24 h, p95 244 ms"],
+              ["0", "server errors (5xx) in 24 h, p95 about 640 ms"],
             ].map(([value, label]) => (
               <div
                 key={label}

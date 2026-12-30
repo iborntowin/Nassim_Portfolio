@@ -26,7 +26,7 @@ const experience: ExperienceItem[] = [
       'Containerised a school platform and run it on Kubernetes (k3s), live at victoryschoolvs.com and in its testing phase: released by a git push, watched every 15 seconds, backed up down to 5-minute binary logs, and tested to breaking point under supervision.',
     highlights: [
       'Self-hosted push-to-deploy by signed webhook with a smoke check and automatic rollback, rolling updates and an HPA from 2 to 8 pods',
-      'Prometheus, Alertmanager and Grafana (17 alert rules, 46 panels): zero minutes down since the build-out ended on 18 Dec 2026, 99.98% of checks answered over the last 24 h',
+      'Prometheus, Alertmanager and Grafana (17 alert rules, 46 panels): zero minutes down since the build-out ended on 18 Dec 2026, 99.98% of checks answered since',
       'Chaos drill: every pod force-deleted 6 times under load, back in 1 s with data intact; a supervised 25,000-user overload test found the ceiling of one node',
       'Next steps written down: alert delivery, off-site backup copy, central logs and tracing'
     ],
